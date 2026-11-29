@@ -22,8 +22,8 @@ function buildManifestJson(basePath: string): string {
     display: 'standalone',
     orientation: 'portrait-primary',
     lang: 'es',
-    theme_color: '#1e2432',
-    background_color: '#000000',
+    theme_color: '#0f0f0f',
+    background_color: '#0f0f0f',
     categories: ['music', 'news', 'entertainment'],
     icons: [
       {

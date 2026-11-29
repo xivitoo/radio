@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radio-xiviot-v3';
+const CACHE_NAME = 'radio-xiviot-v4';
 
 function getScopeBase() {
   return self.registration ? self.registration.scope : self.location.origin + '/';

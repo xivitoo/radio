@@ -67,27 +67,27 @@ export class CountryPickerModal {
   private render(): void {
     this.root.classList.remove('hidden');
     this.root.innerHTML = `
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 dark:bg-[#141923]/80 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Seleccionar país">
-        <div class="w-full max-w-xl max-h-[88dvh] flex flex-col rounded-3xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] shadow-2xl overflow-hidden">
-          <!-- Header: ONLY the app logo -->
-          <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-[#343e52] shrink-0">
-            <div>${renderAppLogo('h-9 w-auto')}</div>
+      <div class="fixed inset-0 z-50 flex flex-col bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md pt-safe pb-safe" role="dialog" aria-modal="true" aria-label="Seleccionar país">
+        <div class="w-full max-w-3xl mx-auto flex flex-col flex-1 min-h-0 px-4 sm:px-6">
+          <!-- Header: ONLY square rounded logo + optional close button -->
+          <div class="flex items-center justify-between py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+            ${renderAppLogo('h-11 w-11')}
             ${
               this.allowDismiss
-                ? `<button type="button" data-action="close-modal" aria-label="Cerrar selector de país" class="min-w-[44px] min-h-[44px] rounded-2xl flex items-center justify-center text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#2a3346] hover:bg-slate-100 dark:hover:bg-[#343e52] active:bg-slate-200 dark:active:bg-[#3d485f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors">
+                ? `<button type="button" data-action="close-modal" aria-label="Cerrar selector de país" class="h-11 w-11 rounded-xl flex items-center justify-center border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
                     ${icons.x('w-5 h-5')}
                   </button>`
                 : ''
             }
           </div>
 
-          <!-- Instant search -->
-          <div class="p-4 sm:px-5 border-b border-slate-100 dark:border-[#343e52] shrink-0">
-            <label for="country-search-input" class="block text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">
+          <!-- Clean top search -->
+          <div class="py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+            <label for="country-search-input" class="block text-sm font-semibold text-neutral-950 dark:text-neutral-100 mb-2.5">
               Elige un país para explorar sus emisoras
             </label>
             <div class="relative">
-              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400">
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-400">
                 ${icons.search('w-4 h-4')}
               </span>
               <input
@@ -97,13 +97,13 @@ export class CountryPickerModal {
                 autocomplete="off"
                 placeholder="Buscar país (España, México, Argentina...)"
                 value="${escapeHtml(this.query)}"
-                class="w-full min-h-[44px] pl-10 pr-4 rounded-2xl border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#1e2432] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 hover:border-slate-300 dark:hover:border-[#46536d] focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:focus:ring-[#6ee7b7] focus:bg-white dark:focus:bg-[#2a3346] transition-colors"
+                class="w-full min-h-[46px] pl-10 pr-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-sm text-neutral-950 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 hover:border-neutral-300 dark:hover:border-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white transition-colors duration-150"
               />
             </div>
           </div>
 
           <!-- Country results -->
-          <div data-country-list class="flex-1 min-h-0 native-scroll p-4 sm:p-5 space-y-5"></div>
+          <div data-country-list class="flex-1 min-h-0 native-scroll py-4 space-y-6"></div>
         </div>
       </div>
     `;
@@ -129,7 +129,7 @@ export class CountryPickerModal {
     const {featured, others} = this.getFiltered();
     if (featured.length === 0 && others.length === 0) {
       listEl.innerHTML = `
-        <div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div class="py-12 text-center text-sm text-neutral-500 dark:text-neutral-400">
           No encontramos ningún país con «${escapeHtml(this.query)}».
         </div>
       `;
@@ -142,17 +142,19 @@ export class CountryPickerModal {
         <button
           type="button"
           data-country-code="${c.code}"
-          class="min-h-[52px] w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+          class="min-h-[52px] w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
             active
-              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:border-[#6ee7b7] dark:bg-[#2a3a3a] dark:text-[#6ee7b7]'
-              : 'border-slate-200/80 bg-white text-slate-900 hover:bg-slate-50 active:bg-slate-100 dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-100 dark:hover:bg-[#313c52] dark:active:bg-[#38445c]'
+              ? 'border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+              : 'border-neutral-200 bg-white text-neutral-950 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-[#171717] dark:text-neutral-100 dark:hover:bg-[#1c1c1c]'
           }"
         >
           <span class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xl leading-none shrink-0" aria-hidden="true">${c.flag}</span>
+            <span class="text-lg leading-none shrink-0 mono-grayscale" aria-hidden="true">${c.flag}</span>
             <span class="text-sm font-semibold truncate">${escapeHtml(c.name)}</span>
           </span>
-          <span class="font-mono-num text-xs text-slate-500 dark:text-slate-300 shrink-0">${c.stationCount}</span>
+          <span class="font-mono-num text-xs shrink-0 ${
+            active ? 'text-neutral-300 dark:text-neutral-600' : 'text-neutral-500 dark:text-neutral-400'
+          }">${c.stationCount}</span>
         </button>
       `;
     };
@@ -161,8 +163,8 @@ export class CountryPickerModal {
       ${
         featured.length > 0
           ? `<div>
-              <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">Destacados</h3>
-              <div class="grid grid-cols-2 gap-2.5">
+              <h3 class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2.5">Destacados</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${featured.map(renderButton).join('')}
               </div>
             </div>`
@@ -171,7 +173,7 @@ export class CountryPickerModal {
       ${
         others.length > 0
           ? `<div>
-              <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">Más países</h3>
+              <h3 class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2.5">Más países</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${others.map(renderButton).join('')}
               </div>

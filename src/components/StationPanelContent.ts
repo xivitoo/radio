@@ -57,16 +57,16 @@ export function renderStationAvatar(station: Station, sizeClass = 'w-10 h-10', t
 function buildConnectionBanner(mode: ConnectionMode): string {
   if (mode === 'offline-prompt') {
     return `
-      <div class="mb-3 rounded-2xl border border-rose-200 dark:border-[#4b333d] bg-rose-50/80 dark:bg-[#2d242d] p-4">
-        <div class="text-sm font-semibold text-rose-900 dark:text-[#fda4af]">Sin conexión Online</div>
-        <p class="mt-1 text-xs text-rose-700 dark:text-slate-300 leading-relaxed">
+      <div class="mb-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] p-4">
+        <div class="text-sm font-semibold text-neutral-950 dark:text-white">Sin conexión Online</div>
+        <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
           No se pudieron cargar las emisoras Online. Tus favoritas siguen disponibles.
         </p>
         <div class="mt-3 flex flex-wrap gap-2">
-          <button type="button" data-action="retry-online" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 active:bg-emerald-900 dark:bg-[#6ee7b7] dark:text-[#1e2432] dark:hover:bg-[#5cd8a8] dark:active:bg-[#4ac998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors">
+          <button type="button" data-action="retry-online" class="min-h-[44px] px-4 rounded-xl text-xs font-semibold bg-neutral-900 text-white hover:bg-neutral-800 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
             Reintentar Online
           </button>
-          <button type="button" data-action="use-offline-backup" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#313c52] active:bg-slate-100 dark:active:bg-[#38445c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors">
+          <button type="button" data-action="use-offline-backup" class="min-h-[44px] px-4 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
             Ver respaldo Offline
           </button>
         </div>
@@ -76,9 +76,9 @@ function buildConnectionBanner(mode: ConnectionMode): string {
 
   if (mode === 'offline-backup') {
     return `
-      <div class="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-amber-200 dark:border-[#4b432c] bg-amber-50/80 dark:bg-[#2d2a24] px-3.5 py-2.5 text-xs">
-        <span class="text-amber-900 dark:text-[#fde68a] font-medium">Modo Offline · Respaldo local</span>
-        <button type="button" data-action="retry-online" class="px-2.5 py-1.5 rounded-xl font-semibold bg-white dark:bg-[#2a3346] text-slate-800 dark:text-slate-100 border border-amber-200 dark:border-[#343e52] hover:bg-amber-100 dark:hover:bg-[#313c52] focus-visible:outline-none transition-colors shrink-0">
+      <div class="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] px-3.5 py-2 text-xs">
+        <span class="text-neutral-700 dark:text-neutral-300 font-medium">Modo Offline · Respaldo local</span>
+        <button type="button" data-action="retry-online" class="min-h-[44px] px-3 rounded-xl font-semibold bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 shrink-0">
           Reintentar Online
         </button>
       </div>
@@ -87,9 +87,9 @@ function buildConnectionBanner(mode: ConnectionMode): string {
 
   if (mode === 'recent-cache') {
     return `
-      <div class="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-sky-200 dark:border-[#34445e] bg-sky-50/80 dark:bg-[#253042] px-3.5 py-2.5 text-xs">
-        <span class="text-sky-900 dark:text-[#93c5fd] font-medium">Offline · Últimos datos guardados</span>
-        <button type="button" data-action="retry-online" class="px-2.5 py-1.5 rounded-xl font-semibold bg-white dark:bg-[#2a3346] text-slate-800 dark:text-slate-100 border border-sky-200 dark:border-[#343e52] hover:bg-sky-100 dark:hover:bg-[#313c52] focus-visible:outline-none transition-colors shrink-0">
+      <div class="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] px-3.5 py-2 text-xs">
+        <span class="text-neutral-700 dark:text-neutral-300 font-medium">Offline · Últimos datos guardados</span>
+        <button type="button" data-action="retry-online" class="min-h-[44px] px-3 rounded-xl font-semibold bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 shrink-0">
           Reintentar Online
         </button>
       </div>
@@ -119,19 +119,25 @@ function renderStationRow(
   if (st.bitrate > 0) metaParts.push(`${st.bitrate} kbps`);
   if (distanceText) metaParts.push(distanceText);
 
+  const favMark = fav
+    ? fav.tag
+      ? `<span class="text-xs text-neutral-600 dark:text-neutral-300 mono-grayscale shrink-0" title="${escapeHtml(fav.tag)}">${escapeHtml(fav.tag.split(' ')[0])}</span>`
+      : `<span class="text-neutral-950 dark:text-white shrink-0" title="Favorita">${icons.heart('w-3.5 h-3.5', true)}</span>`
+    : '';
+
   return `
-    <div class="flex items-center gap-2 py-2.5 border-b border-slate-100 dark:border-[#343e52] last:border-b-0 ${
-      isSelected ? 'bg-slate-50/90 dark:bg-[#2a3346]/70 -mx-2 px-2 rounded-2xl' : ''
+    <div class="min-h-[62px] flex items-center gap-2.5 py-2.5 ${
+      isSelected ? 'bg-neutral-50 dark:bg-[#1c1c1c] -mx-2 px-2 rounded-xl' : ''
     }">
       ${extraLeftHtml}
-      <button type="button" data-select-station="${st.stationuuid}" class="flex items-center gap-3 min-w-0 flex-1 text-left rounded-xl p-1 -m-1 hover:bg-slate-50 dark:hover:bg-[#2a3346] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors">
+      <button type="button" data-select-station="${st.stationuuid}" class="min-h-[44px] flex items-center gap-3 min-w-0 flex-1 text-left rounded-xl p-1 -m-1 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
         ${renderStationAvatar(st, 'w-10 h-10')}
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5">
-            <span class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(st.name)}</span>
-            ${fav ? `<span class="text-xs shrink-0" title="${escapeHtml(fav.tag || 'Favorita')}">${fav.tag ? escapeHtml(fav.tag.split(' ')[0]) : '❤️'}</span>` : ''}
+            <span class="text-sm font-semibold text-neutral-950 dark:text-neutral-100 truncate">${escapeHtml(st.name)}</span>
+            ${favMark}
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 font-mono-num">
+          <div class="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5 font-mono-num">
             ${escapeHtml(metaParts.join(' · ') || 'Emisora en directo')}
           </div>
         </div>
@@ -141,10 +147,10 @@ function renderStationRow(
         type="button"
         data-play-station="${st.stationuuid}"
         aria-label="${isPlaying ? 'Pausar' : 'Reproducir'} ${escapeHtml(st.name)}"
-        class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+        class="h-11 w-11 rounded-xl flex items-center justify-center active:scale-[0.98] transition-all duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
           isPlaying
-            ? 'bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-[#6ee7b7] dark:text-[#1e2432] dark:hover:bg-[#5cd8a8]'
-            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 active:bg-slate-300 dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#313c52] dark:active:bg-[#38445c]'
+            ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+            : 'bg-neutral-100 text-neutral-950 hover:bg-neutral-200 dark:bg-[#1c1c1c] dark:text-neutral-100 dark:hover:bg-neutral-800'
         }"
       >
         ${isPlaying ? icons.pause('w-4 h-4') : icons.play('w-4 h-4')}
@@ -157,6 +163,7 @@ function renderDetailView(st: Station, state: PanelViewState): string {
   const isPlaying =
     state.playingStation?.stationuuid === st.stationuuid &&
     (state.playerStatus === 'playing' || state.playerStatus === 'connecting');
+  const isCastingThis = state.castConnected && state.castingStationId === st.stationuuid;
   const fav = state.favorites[st.stationuuid];
   const currentTag = fav?.tag || '';
   const tagsList = formatTags(st.tags, 6);
@@ -165,12 +172,12 @@ function renderDetailView(st: Station, state: PanelViewState): string {
   const waHref = `https://wa.me/?text=${encodeURIComponent(`Escucha ${st.name} en directo en Radio by XivIoT: ${shareUrl}`)}`;
 
   return `
-    <div class="space-y-4 pb-4">
+    <div class="space-y-5 pb-4">
       <div class="flex items-center justify-between gap-2">
         <button
           type="button"
           data-action="back-detail"
-          class="min-h-[44px] px-3 -ml-2 rounded-xl inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a3346] active:bg-slate-200 dark:active:bg-[#343e52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors"
+          class="min-h-[44px] px-3 -ml-2 rounded-xl inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150"
         >
           ${icons.arrowLeft('w-4 h-4')}
           <span>Volver</span>
@@ -178,7 +185,7 @@ function renderDetailView(st: Station, state: PanelViewState): string {
 
         ${
           fav
-            ? `<button type="button" data-action="remove-favorite" data-uuid="${st.stationuuid}" class="min-h-[40px] px-3 rounded-xl inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-[#fda4af] bg-rose-50 dark:bg-[#332732] hover:bg-rose-100 dark:hover:bg-[#3f2e3c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 transition-colors">
+            ? `<button type="button" data-action="remove-favorite" data-uuid="${st.stationuuid}" class="min-h-[44px] px-3 rounded-xl inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-950 dark:text-neutral-100 bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
                 ${icons.heart('w-4 h-4', true)}
                 <span>Quitar de favoritas</span>
               </button>`
@@ -189,8 +196,8 @@ function renderDetailView(st: Station, state: PanelViewState): string {
       <div class="flex items-center gap-3.5">
         ${renderStationAvatar(st, 'w-14 h-14', true)}
         <div class="min-w-0 flex-1">
-          <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100 leading-snug break-words">${escapeHtml(st.name)}</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <h2 class="text-lg font-bold text-neutral-950 dark:text-white leading-snug break-words">${escapeHtml(st.name)}</h2>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
             ${escapeHtml([st.state, st.country].filter(Boolean).join(' · ') || 'Emisión internacional')}
           </p>
         </div>
@@ -200,10 +207,10 @@ function renderDetailView(st: Station, state: PanelViewState): string {
         <button
           type="button"
           data-play-station="${st.stationuuid}"
-          class="w-full min-h-[48px] px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+          class="w-full min-h-[48px] px-4 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
             isPlaying
-              ? 'bg-amber-100 text-amber-950 hover:bg-amber-200 dark:bg-[#fde68a] dark:text-[#1e2432] dark:hover:bg-[#fcd34d]'
-              : 'bg-emerald-700 text-white hover:bg-emerald-800 active:bg-emerald-900 dark:bg-[#6ee7b7] dark:text-[#1e2432] dark:hover:bg-[#5cd8a8] dark:active:bg-[#4ac998]'
+              ? 'border border-neutral-900 bg-neutral-100 text-neutral-950 hover:bg-neutral-200 dark:border-white dark:bg-[#1c1c1c] dark:text-white dark:hover:bg-neutral-800'
+              : 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
           }"
         >
           ${isPlaying ? icons.pause('w-5 h-5') : icons.play('w-5 h-5')}
@@ -213,15 +220,15 @@ function renderDetailView(st: Station, state: PanelViewState): string {
         <button
           type="button"
           data-action="cast-station"
-          class="w-full min-h-[44px] px-4 rounded-2xl border flex items-center justify-center gap-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
-            state.castConnected && state.castingStationId === st.stationuuid
-              ? 'border-sky-300 bg-sky-50 text-sky-900 hover:bg-sky-100 dark:border-[#415c7d] dark:bg-[#253549] dark:text-[#93c5fd] dark:hover:bg-[#2d415a]'
-              : 'border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#313c52] active:bg-slate-100 dark:active:bg-[#38445c]'
+          class="w-full min-h-[44px] px-4 rounded-xl border flex items-center justify-center gap-2 text-xs font-semibold active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
+            isCastingThis
+              ? 'border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+              : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c]'
           }"
         >
-          ${icons.cast('w-4 h-4 text-sky-700 dark:text-[#93c5fd]')}
+          ${icons.cast('w-4 h-4')}
           <span>${
-            state.castConnected && state.castingStationId === st.stationuuid
+            isCastingThis
               ? `En ${escapeHtml(state.castDeviceName || 'Google Nest / TV')}`
               : 'Enviar a Google Nest / TV'
           }</span>
@@ -229,10 +236,10 @@ function renderDetailView(st: Station, state: PanelViewState): string {
 
         ${
           state.castHint
-            ? `<div class="flex items-center justify-between gap-2 rounded-xl bg-sky-50 dark:bg-[#253042] px-3 py-2 text-xs text-sky-900 dark:text-[#93c5fd]">
+            ? `<div class="flex items-center justify-between gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-[#1c1c1c] px-3 py-1.5 text-xs text-neutral-950 dark:text-neutral-100">
                 <span class="leading-snug">${escapeHtml(state.castHint)}</span>
-                <button type="button" data-action="dismiss-cast-hint" aria-label="Cerrar aviso" class="shrink-0 p-1 rounded-lg hover:bg-sky-100 dark:hover:bg-[#314059] focus-visible:outline-none">
-                  ${icons.x('w-3.5 h-3.5')}
+                <button type="button" data-action="dismiss-cast-hint" aria-label="Cerrar aviso" class="h-11 w-11 -mr-1.5 shrink-0 flex items-center justify-center rounded-xl hover:bg-neutral-200 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none transition-all duration-150">
+                  ${icons.x('w-4 h-4')}
                 </button>
               </div>`
             : ''
@@ -240,8 +247,8 @@ function renderDetailView(st: Station, state: PanelViewState): string {
       </div>
 
       <!-- Favorite quick tags -->
-      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-slate-50/70 dark:bg-[#2a3346]/60 p-3.5 space-y-2.5">
-        <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">Guardar en Favoritas con etiqueta</div>
+      <div class="pt-4 border-t border-neutral-100 dark:border-neutral-800 space-y-2.5">
+        <div class="text-xs font-semibold text-neutral-700 dark:text-neutral-300">Guardar en Favoritas con etiqueta</div>
         <div class="flex flex-wrap gap-2">
           ${QUICK_FAVORITE_TAGS.map((tag) => {
             const active = Boolean(fav && currentTag === tag);
@@ -249,13 +256,13 @@ function renderDetailView(st: Station, state: PanelViewState): string {
               <button
                 type="button"
                 data-quick-tag="${escapeHtml(tag)}"
-                class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+                class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                   active
-                    ? 'border-emerald-600 bg-emerald-100 text-emerald-950 dark:border-[#6ee7b7] dark:bg-[#2a3a3a] dark:text-[#6ee7b7]'
-                    : 'border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#242c3c] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#313c52] active:bg-slate-200 dark:active:bg-[#38445c]'
+                    ? 'border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                    : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1c1c1c] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                 }"
               >
-                ${escapeHtml(tag)}
+                <span class="mono-grayscale">${escapeHtml(tag)}</span>
               </button>
             `;
           }).join('')}
@@ -267,12 +274,12 @@ function renderDetailView(st: Station, state: PanelViewState): string {
             name="customTag"
             maxlength="24"
             value="${escapeHtml(QUICK_FAVORITE_TAGS.includes(currentTag as (typeof QUICK_FAVORITE_TAGS)[number]) ? '' : currentTag)}"
-            placeholder="Etiqueta personalizada (ej. 🏃 Gym)"
-            class="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#1e2432] text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:focus:ring-[#6ee7b7]"
+            placeholder="Etiqueta personalizada (ej. Gym)"
+            class="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#0f0f0f] text-xs text-neutral-950 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white transition-colors duration-150"
           />
           <button
             type="submit"
-            class="min-h-[40px] px-3.5 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 active:bg-emerald-900 dark:bg-[#6ee7b7] dark:text-[#1e2432] dark:hover:bg-[#5cd8a8] dark:active:bg-[#4ac998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors shrink-0"
+            class="min-h-[44px] px-4 rounded-xl text-xs font-semibold bg-neutral-900 text-white hover:bg-neutral-800 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 shrink-0"
           >
             Guardar
           </button>
@@ -280,32 +287,32 @@ function renderDetailView(st: Station, state: PanelViewState): string {
       </div>
 
       <!-- Technical details -->
-      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] overflow-hidden">
-        <dl class="divide-y divide-slate-100 dark:divide-[#343e52] text-xs">
-          <div class="flex items-center justify-between gap-4 px-3.5 py-2.5">
-            <dt class="text-slate-500 dark:text-slate-400">Ciudad / Región</dt>
-            <dd class="font-medium text-slate-900 dark:text-slate-100 text-right">${escapeHtml(st.state || st.country || 'No especificada')}</dd>
+      <div class="border-t border-b border-neutral-100 dark:border-neutral-800">
+        <dl class="divide-y divide-neutral-100 dark:divide-neutral-800 text-xs">
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-neutral-500 dark:text-neutral-400">Ciudad / Región</dt>
+            <dd class="font-medium text-neutral-950 dark:text-neutral-100 text-right">${escapeHtml(st.state || st.country || 'No especificada')}</dd>
           </div>
-          <div class="flex items-center justify-between gap-4 px-3.5 py-2.5">
-            <dt class="text-slate-500 dark:text-slate-400">Idioma</dt>
-            <dd class="font-medium text-slate-900 dark:text-slate-100 text-right capitalize">${escapeHtml(st.language || 'Multilingüe')}</dd>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-neutral-500 dark:text-neutral-400">Idioma</dt>
+            <dd class="font-medium text-neutral-950 dark:text-neutral-100 text-right capitalize">${escapeHtml(st.language || 'Multilingüe')}</dd>
           </div>
-          <div class="flex items-start justify-between gap-4 px-3.5 py-2.5">
-            <dt class="text-slate-500 dark:text-slate-400 shrink-0">Géneros</dt>
-            <dd class="font-medium text-slate-900 dark:text-slate-100 text-right">${escapeHtml(tagsList.join(' · ') || 'General')}</dd>
+          <div class="flex items-start justify-between gap-4 py-3">
+            <dt class="text-neutral-500 dark:text-neutral-400 shrink-0">Géneros</dt>
+            <dd class="font-medium text-neutral-950 dark:text-neutral-100 text-right">${escapeHtml(tagsList.join(' · ') || 'General')}</dd>
           </div>
-          <div class="flex items-center justify-between gap-4 px-3.5 py-2.5">
-            <dt class="text-slate-500 dark:text-slate-400">Códec y calidad</dt>
-            <dd class="font-mono-num font-medium text-slate-900 dark:text-slate-100 text-right">
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="text-neutral-500 dark:text-neutral-400">Códec y calidad</dt>
+            <dd class="font-mono-num font-medium text-neutral-950 dark:text-neutral-100 text-right">
               ${escapeHtml(formatCodec(st.codec))}${st.bitrate > 0 ? ` · ${st.bitrate} kbps` : ''}
             </dd>
           </div>
           ${
             safeHomepage
-              ? `<div class="flex items-center justify-between gap-4 px-3.5 py-2.5">
-                  <dt class="text-slate-500 dark:text-slate-400">Web oficial</dt>
+              ? `<div class="flex items-center justify-between gap-4 py-3">
+                  <dt class="text-neutral-500 dark:text-neutral-400">Web oficial</dt>
                   <dd class="text-right min-w-0">
-                    <a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-[#6ee7b7] hover:underline truncate max-w-[200px]">
+                    <a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-1 font-medium text-neutral-950 dark:text-white underline hover:no-underline truncate max-w-[200px]">
                       <span>Visitar web</span>
                       ${icons.externalLink('w-3.5 h-3.5 shrink-0')}
                     </a>
@@ -322,17 +329,17 @@ function renderDetailView(st: Station, state: PanelViewState): string {
           href="${escapeHtml(waHref)}"
           target="_blank"
           rel="noopener noreferrer"
-          class="min-h-[44px] px-3 rounded-2xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#313c52] active:bg-slate-100 dark:active:bg-[#38445c] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors"
+          class="min-h-[44px] px-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1c1c1c] text-xs font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-[0.98] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150"
         >
-          ${icons.share('w-4 h-4 text-emerald-700 dark:text-[#6ee7b7]')}
+          ${icons.share('w-4 h-4')}
           <span>WhatsApp</span>
         </a>
         <button
           type="button"
           data-action="copy-link"
-          class="min-h-[44px] px-3 rounded-2xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#313c52] active:bg-slate-100 dark:active:bg-[#38445c] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors"
+          class="min-h-[44px] px-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1c1c1c] text-xs font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-[0.98] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150"
         >
-          ${state.copiedFeedback ? icons.check('w-4 h-4 text-emerald-700 dark:text-[#6ee7b7]') : icons.copy('w-4 h-4 text-sky-700 dark:text-[#93c5fd]')}
+          ${state.copiedFeedback ? icons.check('w-4 h-4') : icons.copy('w-4 h-4')}
           <span>${state.copiedFeedback ? '¡Copiado!' : 'Copiar enlace'}</span>
         </button>
       </div>
@@ -357,38 +364,38 @@ function renderExploreTab(state: PanelViewState): string {
     <div class="space-y-3 pb-4">
       ${buildConnectionBanner(state.connectionMode)}
       <div class="relative">
-        <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">${icons.search('w-4 h-4')}</span>
+        <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-400">${icons.search('w-4 h-4')}</span>
         <input
           type="search"
           data-station-search
           autocomplete="off"
           value="${escapeHtml(state.searchQuery)}"
           placeholder="Buscar emisora, ciudad, idioma o género..."
-          class="w-full min-h-[44px] pl-10 pr-4 rounded-2xl border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#1e2432] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 hover:border-slate-300 dark:hover:border-[#46536d] focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:focus:ring-[#6ee7b7] focus:bg-white dark:focus:bg-[#2a3346] transition-colors"
+          class="w-full min-h-[44px] pl-10 pr-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#0f0f0f] text-sm text-neutral-950 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 hover:border-neutral-300 dark:hover:border-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white focus:bg-white dark:focus:bg-[#1c1c1c] transition-colors duration-150"
         />
       </div>
 
       ${
         state.userLocation
-          ? `<div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#1e2432] border border-slate-200/70 dark:border-[#343e52]">
-              <button type="button" data-sort="popular" class="flex-1 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none ${
+          ? `<div class="flex items-center gap-1 p-1 rounded-2xl bg-neutral-100 dark:bg-[#0f0f0f] border border-neutral-200 dark:border-neutral-800">
+              <button type="button" data-sort="popular" class="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                 state.sortMode === 'popular'
-                  ? 'bg-white text-slate-900 shadow-xs dark:bg-[#2a3346] dark:text-[#6ee7b7]'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
               }">Más populares</button>
-              <button type="button" data-sort="nearby" class="flex-1 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none ${
+              <button type="button" data-sort="nearby" class="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                 state.sortMode === 'nearby'
-                  ? 'bg-white text-slate-900 shadow-xs dark:bg-[#2a3346] dark:text-[#93c5fd]'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white'
               }">Más cercanas</button>
             </div>`
           : ''
       }
 
-      <div>
+      <div class="divide-y divide-neutral-100 dark:divide-neutral-800">
         ${
           list.length === 0
-            ? `<div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            ? `<div class="py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
                 ${
                   state.searchQuery
                     ? `No hay emisoras que coincidan con «${escapeHtml(state.searchQuery)}».`
@@ -422,22 +429,22 @@ function renderTopTab(state: PanelViewState): string {
   return `
     <div class="space-y-2 pb-4">
       ${buildConnectionBanner(state.connectionMode)}
-      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pb-1">
+      <div class="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400 pb-1">
         <span>Ranking por popularidad y calidad</span>
         <span class="font-mono-num">${topList.length} emisoras</span>
       </div>
       ${
         topList.length === 0
-          ? `<div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">Sin emisoras en el ranking actual.</div>`
-          : topList
+          ? `<div class="py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">Sin emisoras en el ranking actual.</div>`
+          : `<div class="divide-y divide-neutral-100 dark:divide-neutral-800">${topList
               .map((st, idx) => {
                 const rankHtml = `<span class="w-6 text-center font-mono-num text-xs font-semibold ${
-                  idx < 3 ? 'text-emerald-700 dark:text-[#6ee7b7]' : 'text-slate-400 dark:text-slate-500'
+                  idx < 3 ? 'text-neutral-950 dark:text-white' : 'text-neutral-400 dark:text-neutral-500'
                 } shrink-0">${String(idx + 1).padStart(2, '0')}</span>`;
                 const codecLabel = `${formatCodec(st.codec)}${st.bitrate > 0 ? ` · ${st.bitrate} kbps` : ''}`;
                 return renderStationRow(st, state, rankHtml, codecLabel);
               })
-              .join('')
+              .join('')}</div>`
       }
     </div>
   `;
@@ -456,26 +463,26 @@ function renderFavoritesTab(state: PanelViewState): string {
     <div class="space-y-5 pb-4">
       <div>
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Emisoras favoritas</h3>
-          <span class="font-mono-num text-xs text-slate-500 dark:text-slate-400">${entries.length}</span>
+          <h3 class="text-sm font-bold text-neutral-950 dark:text-white">Emisoras favoritas</h3>
+          <span class="font-mono-num text-xs text-neutral-500 dark:text-neutral-400">${entries.length}</span>
         </div>
 
         ${
           availableTags.length > 0
             ? `<div class="flex flex-wrap gap-1.5 mb-3">
-                <button type="button" data-fav-filter="ALL" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors focus-visible:outline-none ${
+                <button type="button" data-fav-filter="ALL" class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                   state.favoriteTagFilter === 'ALL'
-                    ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-[#6ee7b7] dark:bg-[#2a3a3a] dark:text-[#6ee7b7]'
-                    : 'border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#313c52]'
+                    ? 'border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-950'
+                    : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1c1c1c] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                 }">Todas</button>
                 ${availableTags
                   .map(
                     (tag) => `
-                  <button type="button" data-fav-filter="${escapeHtml(tag)}" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors focus-visible:outline-none ${
+                  <button type="button" data-fav-filter="${escapeHtml(tag)}" class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                     state.favoriteTagFilter === tag
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-[#6ee7b7] dark:bg-[#2a3a3a] dark:text-[#6ee7b7]'
-                      : 'border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#313c52]'
-                  }">${escapeHtml(tag)}</button>
+                      ? 'border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-950'
+                      : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1c1c1c] text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800'
+                  }"><span class="mono-grayscale">${escapeHtml(tag)}</span></button>
                 `
                   )
                   .join('')}
@@ -485,21 +492,23 @@ function renderFavoritesTab(state: PanelViewState): string {
 
         ${
           filteredEntries.length === 0
-            ? `<div class="rounded-2xl border border-dashed border-slate-200 dark:border-[#343e52] p-5 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            ? `<div class="rounded-2xl border border-dashed border-neutral-200 dark:border-neutral-800 p-5 text-center text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                 Todavía no tienes favoritas guardadas${state.favoriteTagFilter !== 'ALL' ? ' en esta etiqueta' : ''}. Pulsa una emisora para guardarla con Casa, Coche o Trabajo.
               </div>`
-            : `<div>${filteredEntries.map((e) => renderStationRow(e.station, state, '', e.tag)).join('')}</div>`
+            : `<div class="divide-y divide-neutral-100 dark:divide-neutral-800">${filteredEntries
+                .map((e) => renderStationRow(e.station, state, '', e.tag))
+                .join('')}</div>`
         }
       </div>
 
       ${
         state.recents.length > 0
-          ? `<div>
-              <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+          ? `<div class="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2">
                 ${icons.clock('w-3.5 h-3.5')}
                 <span>Escuchadas recientemente</span>
               </div>
-              <div>
+              <div class="divide-y divide-neutral-100 dark:divide-neutral-800">
                 ${state.recents.slice(0, 10).map((st) => renderStationRow(st, state)).join('')}
               </div>
             </div>`
@@ -586,7 +595,7 @@ export function renderPanelContent(container: HTMLElement, state: PanelViewState
     e.preventDefault();
     if (!state.selectedStation) return;
     const input = (e.currentTarget as HTMLFormElement).querySelector<HTMLInputElement>('input[name="customTag"]');
-    const val = (input?.value || '').trim() || '⭐ Favorita';
+    const val = (input?.value || '').trim() || 'Favorita';
     actions.onSaveCustomTag(state.selectedStation, val);
   });
 

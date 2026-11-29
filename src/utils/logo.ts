@@ -1,13 +1,12 @@
 const BASE_URL = (import.meta.env.BASE_URL as string | undefined) || '/';
 
-export function renderAppLogo(imgClass = 'h-10 w-auto'): string {
-  const heightClass = imgClass.includes('h-9') ? 'h-10 w-auto' : 'h-12 w-auto';
+export function renderAppLogo(sizeClass = 'h-11 w-11'): string {
   return `
-    <div class="inline-flex items-center justify-center rounded-2xl bg-black px-2.5 py-1.5 border border-slate-200/80 dark:border-[#343e52] shadow-xs select-none">
+    <div class="${sizeClass} rounded-xl bg-black border border-neutral-200 dark:border-neutral-800 flex items-center justify-center overflow-hidden shrink-0 select-none">
       <img
         src="${BASE_URL}logo.png"
         alt="Radio by XivIoT"
-        class="${heightClass} object-contain"
+        class="w-full h-full object-contain p-1 mono-grayscale"
         decoding="async"
       />
     </div>
@@ -16,11 +15,11 @@ export function renderAppLogo(imgClass = 'h-10 w-auto'): string {
 
 export function renderSplashIcon(): string {
   return `
-    <div class="inline-flex items-center justify-center rounded-3xl bg-black p-4 border border-slate-200/80 dark:border-[#343e52] shadow-xl select-none">
+    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-2xl bg-black p-3 border border-neutral-200 dark:border-neutral-800 shadow-xl flex items-center justify-center overflow-hidden select-none">
       <img
         src="${BASE_URL}logo.png"
         alt="Radio by XivIoT"
-        class="h-28 sm:h-32 w-auto object-contain"
+        class="w-full h-full object-contain mono-grayscale"
         decoding="async"
       />
     </div>

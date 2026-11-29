@@ -35,12 +35,10 @@ export function isUsableFavicon(raw: string): string | null {
 }
 
 const AVATAR_TONES = [
-  'bg-emerald-50 text-emerald-800 border-emerald-200/70 dark:bg-[#243b38] dark:text-[#6ee7b7] dark:border-[#32524d]',
-  'bg-sky-50 text-sky-800 border-sky-200/70 dark:bg-[#243449] dark:text-[#93c5fd] dark:border-[#344a66]',
-  'bg-amber-50 text-amber-800 border-amber-200/70 dark:bg-[#3a3425] dark:text-[#fde68a] dark:border-[#524932]',
-  'bg-rose-50 text-rose-800 border-rose-200/70 dark:bg-[#3a2832] dark:text-[#fda4af] dark:border-[#543746]',
-  'bg-indigo-50 text-indigo-800 border-indigo-200/70 dark:bg-[#292d47] dark:text-[#c7d2fe] dark:border-[#3b4166]',
-  'bg-teal-50 text-teal-800 border-teal-200/70 dark:bg-[#21383c] dark:text-[#5eead4] dark:border-[#2f5056]',
+  'bg-neutral-100 text-neutral-900 border-neutral-200 dark:bg-[#1c1c1c] dark:text-neutral-100 dark:border-neutral-800',
+  'bg-neutral-200 text-neutral-950 border-neutral-300 dark:bg-neutral-800 dark:text-white dark:border-neutral-700',
+  'bg-neutral-50 text-neutral-800 border-neutral-200 dark:bg-[#171717] dark:text-neutral-200 dark:border-neutral-800',
+  'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white',
 ];
 
 function hashName(name: string): number {
@@ -67,7 +65,7 @@ export function renderStationAvatar(station: Station, sizeClass = 'w-10 h-10', t
   const initials = escapeHtml(getInitials(station.name));
   const textSize = sizeClass.includes('w-14') ? 'text-base' : 'text-xs';
 
-  const fallbackBox = `<div class="${sizeClass} rounded-xl border ${tone} flex items-center justify-center font-bold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
+  const fallbackBox = `<div class="${sizeClass} rounded-xl border ${tone} flex items-center justify-center font-mono-num font-semibold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
 
   if (!tryFavicon) {
     return fallbackBox;
@@ -79,5 +77,5 @@ export function renderStationAvatar(station: Station, sizeClass = 'w-10 h-10', t
   }
 
   const escapedFav = escapeHtml(safeFav);
-  return `<img src="${escapedFav}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${sizeClass} rounded-xl object-cover bg-slate-100 dark:bg-[#2a3346] border border-slate-200/70 dark:border-[#343e52] shrink-0" onerror="window.__markFaviconFailed && window.__markFaviconFailed(this.src);this.style.display='none';this.nextElementSibling.style.display='flex'" /><div style="display:none" class="${sizeClass} rounded-xl border ${tone} items-center justify-center font-bold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
+  return `<img src="${escapedFav}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${sizeClass} rounded-xl object-cover bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 mono-grayscale shrink-0" onerror="window.__markFaviconFailed && window.__markFaviconFailed(this.src);this.style.display='none';this.nextElementSibling.style.display='flex'" /><div style="display:none" class="${sizeClass} rounded-xl border ${tone} items-center justify-center font-mono-num font-semibold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
 }

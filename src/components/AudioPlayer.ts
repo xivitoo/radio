@@ -436,15 +436,9 @@ export class AudioPlayerController {
             ? 'Emisora no disponible'
             : 'En pausa';
 
-    const statusColor = isCastingThis
-      ? 'text-sky-700 dark:text-[#93c5fd]'
-      : isPlaying
-        ? 'text-emerald-700 dark:text-[#6ee7b7]'
-        : isConnecting
-          ? 'text-amber-700 dark:text-[#fde68a]'
-          : isError
-            ? 'text-rose-700 dark:text-[#fda4af]'
-            : 'text-slate-500 dark:text-slate-400';
+    const statusColor = isPlaying || isCastingThis
+      ? 'text-neutral-950 dark:text-white'
+      : 'text-neutral-500 dark:text-neutral-400';
 
     const avatarHtml = renderStationAvatar(st, 'w-10 h-10', true);
 
@@ -456,15 +450,15 @@ export class AudioPlayerController {
         : '';
 
     this.miniRoot.innerHTML = `
-      <div class="rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-lg p-3 transition-colors">
+      <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-md shadow-lg p-3 transition-colors">
         <div class="flex items-center gap-2.5">
-          <button type="button" data-action="open-detail" class="flex items-center gap-2.5 min-w-0 flex-1 text-left rounded-xl p-1 -m-1 hover:bg-slate-50 dark:hover:bg-[#2a3346] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors">
+          <button type="button" data-action="open-detail" class="min-h-[44px] flex items-center gap-2.5 min-w-0 flex-1 text-left rounded-xl p-1 -m-1 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
             ${avatarHtml}
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(st.name)}</div>
+              <div class="text-sm font-semibold text-neutral-950 dark:text-white truncate">${escapeHtml(st.name)}</div>
               <div class="flex items-center gap-2 text-xs ${statusColor}">
                 <span class="truncate font-medium">${escapeHtml(statusLabel)}</span>
-                ${st.bitrate > 0 ? `<span aria-hidden="true" class="text-slate-400">·</span><span class="font-mono-num text-slate-500 dark:text-slate-400">${st.bitrate} kbps</span>` : ''}
+                ${st.bitrate > 0 ? `<span aria-hidden="true" class="text-neutral-400 dark:text-neutral-500">·</span><span class="font-mono-num text-neutral-500 dark:text-neutral-400">${st.bitrate} kbps</span>` : ''}
               </div>
             </div>
           </button>
@@ -476,16 +470,16 @@ export class AudioPlayerController {
             data-action="cast-current"
             aria-label="Enviar a Google Nest / TV"
             title="Enviar a Google Nest / TV"
-            class="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+            class="h-11 w-11 rounded-xl flex items-center justify-center active:scale-[0.98] transition-all duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
               isCastingThis
-                ? 'bg-sky-100 text-sky-900 hover:bg-sky-200 dark:bg-[#253549] dark:text-[#93c5fd] dark:hover:bg-[#2d415a]'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 active:bg-slate-300 dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#313c52] dark:active:bg-[#38445c]'
+                ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800'
             }"
           >
             ${icons.cast('w-4 h-4')}
           </button>
 
-          <button type="button" data-action="toggle-play" aria-label="${isPlaying || isConnecting ? 'Pausar emisora' : 'Reproducir emisora'}" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center bg-emerald-700 text-white hover:bg-emerald-800 active:scale-[0.97] active:bg-emerald-900 dark:bg-[#6ee7b7] dark:text-[#1e2432] dark:hover:bg-[#5cd8a8] dark:active:bg-[#4ac998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-all shrink-0">
+          <button type="button" data-action="toggle-play" aria-label="${isPlaying || isConnecting ? 'Pausar emisora' : 'Reproducir emisora'}" class="h-11 w-11 rounded-xl flex items-center justify-center bg-neutral-900 text-white hover:bg-neutral-800 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 shrink-0">
             ${
               isConnecting
                 ? `<span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spinner"></span>`
@@ -498,46 +492,46 @@ export class AudioPlayerController {
 
         ${
           isError
-            ? `<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-rose-50 dark:bg-[#332732] px-3 py-2 text-xs text-rose-800 dark:text-[#fda4af]">
+            ? `<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-[#1c1c1c] px-3 py-2 text-xs text-neutral-950 dark:text-neutral-100">
                 <span class="truncate">${escapeHtml(this.errorMessage || 'Emisora no disponible')}</span>
-                <button type="button" data-action="try-another" class="shrink-0 font-semibold underline hover:no-underline px-2 py-1 rounded-lg hover:bg-rose-100 dark:hover:bg-[#3f2e3c] focus-visible:outline-none">Probar otra</button>
+                <button type="button" data-action="try-another" class="min-h-[44px] shrink-0 font-semibold underline hover:no-underline px-2.5 rounded-xl hover:bg-neutral-200 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none transition-all duration-150">Probar otra</button>
               </div>`
             : ''
         }
 
         ${
           this.castHint
-            ? `<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-sky-50 dark:bg-[#253042] px-3 py-2 text-xs text-sky-900 dark:text-[#93c5fd]">
+            ? `<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-[#1c1c1c] px-3 py-1.5 text-xs text-neutral-950 dark:text-neutral-100">
                 <span class="leading-snug">${escapeHtml(this.castHint)}</span>
-                <button type="button" data-action="dismiss-cast-hint" aria-label="Cerrar aviso" class="shrink-0 p-1 rounded-lg hover:bg-sky-100 dark:hover:bg-[#314059] focus-visible:outline-none">
-                  ${icons.x('w-3.5 h-3.5')}
+                <button type="button" data-action="dismiss-cast-hint" aria-label="Cerrar aviso" class="h-11 w-11 -mr-1.5 shrink-0 flex items-center justify-center rounded-xl hover:bg-neutral-200 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none transition-all duration-150">
+                  ${icons.x('w-4 h-4')}
                 </button>
               </div>`
             : ''
         }
 
-        <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#343e52] flex items-center justify-between gap-2">
+        <div class="mt-2.5 pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
-            <button type="button" data-action="toggle-mute" aria-label="${this.muted || this.volume === 0 ? 'Activar sonido' : 'Silenciar'}" class="min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors">
+            <button type="button" data-action="toggle-mute" aria-label="${this.muted || this.volume === 0 ? 'Activar sonido' : 'Silenciar'}" class="h-11 w-11 -ml-1.5 rounded-xl flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
               ${this.muted || this.volume === 0 ? icons.mute('w-4 h-4') : icons.volume('w-4 h-4')}
             </button>
-            <input type="range" data-action="volume" min="0" max="1" step="0.02" value="${this.muted ? 0 : this.volume}" aria-label="Volumen" class="w-20 sm:w-24 accent-emerald-700 dark:accent-[#6ee7b7] cursor-pointer" />
+            <input type="range" data-action="volume" min="0" max="1" step="0.02" value="${this.muted ? 0 : this.volume}" aria-label="Volumen" class="w-20 sm:w-24 accent-neutral-900 dark:accent-white cursor-pointer" />
           </div>
 
           <div class="flex items-center gap-1" role="group" aria-label="Temporizador de apagado">
-            <span class="text-slate-400 dark:text-slate-400 mr-0.5">${icons.timer('w-3.5 h-3.5')}</span>
+            <span class="text-neutral-400 dark:text-neutral-500 mr-0.5">${icons.timer('w-3.5 h-3.5')}</span>
             ${
               remainingText
-                ? `<span data-sleep-remaining class="font-mono-num text-[11px] font-medium text-amber-700 dark:text-[#fde68a] mr-1">${remainingText}</span>`
+                ? `<span data-sleep-remaining class="font-mono-num text-[11px] font-semibold text-neutral-950 dark:text-white mr-1">${remainingText}</span>`
                 : ''
             }
             ${[15, 30, 60]
               .map((min) => {
                 const active = this.sleepMinutes === min;
-                return `<button type="button" data-sleep="${min}" class="px-2 py-1 text-[11px] font-mono-num font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+                return `<button type="button" data-sleep="${min}" class="min-h-[44px] min-w-[44px] px-2.5 text-[11px] font-mono-num font-semibold rounded-xl transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                   active
-                    ? 'bg-amber-100 text-amber-900 dark:bg-[#3a3529] dark:text-[#fde68a]'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
+                    ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                    : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
                 }">${min}m</button>`;
               })
               .join('')}
@@ -631,11 +625,11 @@ export class AudioPlayerController {
     const isDark = document.documentElement.classList.contains('dark');
     ctx.fillStyle = active
       ? isDark
-        ? '#6ee7b7'
-        : '#047857'
+        ? '#fafafa'
+        : '#0a0a0a'
       : isDark
-        ? '#475569'
-        : '#cbd5e1';
+        ? '#404040'
+        : '#d4d4d4';
 
     const bars = 9;
     const barW = 3;

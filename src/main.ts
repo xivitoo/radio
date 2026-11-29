@@ -86,7 +86,8 @@ class RadioApp {
   private desktopContentEl!: HTMLElement;
   private mobileContentEl!: HTMLElement;
   private mobileSheetEl!: HTMLElement;
-  private sheetToggleIconEl!: HTMLElement;
+  private sheetTitleEl!: HTMLElement;
+  private sheetCountEl!: HTMLElement;
   private mobileMiniSlot!: HTMLElement;
   private desktopMiniSlot!: HTMLElement;
   private countryBtnEl!: HTMLButtonElement;
@@ -113,149 +114,139 @@ class RadioApp {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#1e2432' : '#ffffff');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0f0f0f' : '#f5f5f5');
     }
   }
 
   private buildShell(): void {
     this.root.innerHTML = `
-      <div class="relative flex h-dvh w-full overflow-hidden bg-slate-50 dark:bg-[#1e2432] text-slate-900 dark:text-slate-100">
+      <div class="relative h-[100dvh] w-full overflow-hidden lg:flex bg-neutral-100 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
         <!-- Desktop Left Sidebar -->
-        <aside class="hidden lg:flex lg:w-[400px] xl:w-[440px] 2xl:w-[460px] h-full flex-col border-r border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] shrink-0 z-20">
-          <!-- Header: ONLY the app logo -->
-          <div class="px-5 xl:px-6 py-4 border-b border-slate-100 dark:border-[#343e52] shrink-0 flex items-center">
-            ${renderAppLogo('h-9 w-auto')}
+        <aside class="hidden lg:flex lg:w-[410px] lg:shrink-0 lg:h-full flex-col border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] z-20">
+          <!-- Header: ONLY square rounded logo -->
+          <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0 flex items-center">
+            ${renderAppLogo('h-11 w-11')}
           </div>
 
-          <div data-desktop-content class="flex-1 min-h-0 native-scroll px-5 xl:px-6 py-4"></div>
+          <div data-desktop-content class="flex-1 min-h-0 native-scroll px-5 py-4"></div>
 
-          <div data-desktop-mini-player class="hidden px-5 xl:px-6 pb-3.5 shrink-0"></div>
+          <div data-desktop-mini-player class="hidden px-5 pb-3.5 shrink-0"></div>
 
-          <nav aria-label="Secciones principales" class="grid grid-cols-3 border-t border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] shrink-0 px-2 py-1">
+          <nav aria-label="Secciones principales" class="grid grid-cols-3 gap-1.5 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] shrink-0 p-2">
             ${this.renderTabButtons('desktop')}
           </nav>
         </aside>
 
-        <!-- Main Map & Top Overlay Area -->
-        <main class="relative flex-1 h-full min-w-0 overflow-hidden">
+        <!-- Main Map & Floating Controls Area -->
+        <main class="flex-1 relative h-full min-w-0 overflow-hidden">
           <div data-map-container class="absolute inset-0"></div>
 
-          <!-- Top Overlay Controls (NO floating logo on map; spans full width on desktop) -->
-          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 px-4 sm:px-5 lg:px-6 pt-safe-overlay lg:pt-5 flex flex-col gap-2.5">
-            <!-- Top Bar Row -->
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <!-- Left cluster: Country selector + Desktop inline categories -->
-              <div class="pointer-events-auto flex items-center gap-2.5 flex-wrap">
+          <!-- Top Centered Floating Bar (NO floating logo on map) -->
+          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 pt-safe px-4 sm:px-5 lg:px-6">
+            <div class="mx-auto max-w-4xl flex flex-col gap-2.5">
+              <!-- Row 1: Compact Country Selector (left) + Square Action Buttons (right) -->
+              <div class="flex items-center justify-between gap-2.5">
                 <button
                   type="button"
                   data-country-btn
-                  class="min-h-[44px] px-3.5 py-2 rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-sm flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-[#2a3346] active:scale-[0.98] active:bg-slate-100 dark:active:bg-[#343e52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-all whitespace-nowrap shrink-0 select-none"
+                  class="pointer-events-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2 text-sm font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap shrink-0 select-none"
                 >
-                  <span data-country-flag aria-hidden="true">🌍</span>
+                  <span data-country-flag class="mono-grayscale" aria-hidden="true">🌍</span>
                   <span data-country-label class="max-w-[140px] sm:max-w-[200px] truncate">Elegir país</span>
-                  ${icons.chevronDown('w-4 h-4 text-slate-400')}
+                  ${icons.chevronDown('w-4 h-4 text-neutral-500 dark:text-neutral-400')}
                 </button>
 
-                <!-- Desktop inline category pills -->
-                <div
-                  role="group"
-                  aria-label="Filtrar por categoría"
-                  class="hidden xl:inline-flex items-center gap-1 p-1 rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-sm"
-                >
-                  ${this.renderCategoryButtons()}
+                <div class="pointer-events-auto flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-gps-btn
+                    aria-label="Centrar en mi ubicación"
+                    title="Mi ubicación"
+                    class="h-11 w-11 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 select-none"
+                  >
+                    ${icons.locate('w-5 h-5')}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-theme-btn
+                    aria-label="Cambiar tema claro u oscuro"
+                    title="Cambiar tema"
+                    class="h-11 w-11 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 select-none"
+                  ></button>
+
+                  <div data-pwa-slot class="hidden"></div>
                 </div>
               </div>
 
-              <!-- Right cluster: GPS / Theme / Install -->
-              <div class="pointer-events-auto flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  data-gps-btn
-                  aria-label="Centrar en mi ubicación"
-                  title="Mi ubicación"
-                  class="min-w-[44px] min-h-[44px] rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-sm flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#2a3346] active:scale-[0.97] active:bg-slate-100 dark:active:bg-[#343e52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-all select-none"
+              <!-- Row 2: Single-Row Segmented Category Filter + Clean Status Text -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div
+                  role="group"
+                  aria-label="Filtrar por categoría"
+                  class="pointer-events-auto inline-flex items-center gap-1 p-1 rounded-2xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 max-w-full overflow-x-auto native-scroll"
                 >
-                  ${icons.locate('w-5 h-5')}
-                </button>
+                  ${this.renderCategoryButtons()}
+                </div>
 
-                <button
-                  type="button"
-                  data-theme-btn
-                  aria-label="Cambiar tema claro u oscuro"
-                  title="Cambiar tema"
-                  class="min-w-[44px] min-h-[44px] rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-sm flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#2a3346] active:scale-[0.97] active:bg-slate-100 dark:active:bg-[#343e52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-all select-none"
-                ></button>
-
-                <div data-pwa-slot class="hidden"></div>
-              </div>
-            </div>
-
-            <!-- Mobile / Compact Desktop Category Row + Status Line -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div
-                role="group"
-                aria-label="Filtrar por categoría"
-                class="pointer-events-auto xl:hidden inline-flex items-center gap-1 p-1 rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-sm max-w-full overflow-x-auto native-scroll self-start"
-              >
-                ${this.renderCategoryButtons()}
-              </div>
-
-              <div
-                data-status-line
-                class="pointer-events-auto self-start px-3 py-1 rounded-xl bg-white/90 dark:bg-[#242c3c]/90 backdrop-blur-md border border-slate-200/75 dark:border-[#343e52]/85 text-xs font-medium text-slate-700 dark:text-slate-300 font-mono-num shadow-xs"
-              >
-                Cargando emisoras…
+                <div
+                  data-status-line
+                  class="pointer-events-auto px-3 py-1.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 text-xs font-medium text-neutral-700 dark:text-neutral-300 font-mono-num"
+                >
+                  Cargando emisoras…
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Mobile Bottom Sheet + Mini-Player + Fixed Bottom Tab Bar -->
-          <div class="lg:hidden fixed inset-x-0 bottom-0 z-30 flex flex-col pointer-events-none">
-            <!-- Draggable Sheet (starts expanded at 'full' height so station list is immediately accessible) -->
+          <!-- Mobile Bottom Sheet + Mini-Player (stacked cleanly above fixed bottom bar) -->
+          <div class="lg:hidden fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom,0px))] z-30 flex flex-col pointer-events-none">
             <section
               data-mobile-sheet
               aria-label="Lista de emisoras"
-              class="pointer-events-auto flex flex-col rounded-t-3xl border-t border-x border-slate-200/90 dark:border-[#343e52] bg-white/97 dark:bg-[#242c3c]/97 backdrop-blur-md shadow-[0_-10px_35px_-10px_rgba(15,23,42,0.18)] dark:shadow-[0_-10px_35px_-10px_rgba(0,0,0,0.45)] transition-[height] duration-200 ease-out overflow-hidden"
-              style="height: min(64dvh, calc(100dvh - 210px));"
+              class="pointer-events-auto flex flex-col rounded-t-3xl border-t border-x border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl shadow-2xl sheet-spring overflow-hidden"
+              style="height: min(62dvh, calc(100dvh - 230px));"
             >
-              <!-- Touch Drag Handle + Native Toggle -->
+              <!-- Touch Drag Handle + Brief Title Left + Tabular Meta Right -->
               <div
                 data-sheet-handle
                 role="button"
                 tabindex="0"
                 aria-label="Cambiar altura del panel de emisoras"
-                class="w-full px-4 pt-2.5 pb-2 flex items-center justify-between cursor-grab active:cursor-grabbing touch-none shrink-0 focus-visible:outline-none select-none"
+                class="w-full px-4 pt-2.5 pb-2 flex flex-col gap-1.5 cursor-grab active:cursor-grabbing touch-none shrink-0 focus-visible:outline-none select-none"
               >
-                <span class="w-8"></span>
-                <span class="w-11 h-1.5 rounded-full bg-slate-300 dark:bg-[#4b5770]"></span>
-                <span data-sheet-toggle-icon class="w-8 h-6 flex items-center justify-end text-slate-400 dark:text-slate-400">
-                  ${icons.chevronDown('w-4 h-4')}
-                </span>
+                <div class="flex justify-center">
+                  <span class="h-1.5 w-11 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span data-sheet-title class="text-xs font-semibold text-neutral-950 dark:text-white truncate">Emisoras</span>
+                  <span data-sheet-count class="font-mono-num text-xs text-neutral-500 dark:text-neutral-400 shrink-0">0</span>
+                </div>
               </div>
 
               <div data-mobile-content class="flex-1 min-h-0 native-scroll px-4 pb-3"></div>
             </section>
 
-            <!-- Mobile Mini-Player (above fixed tab bar) -->
-            <div data-mobile-mini-player class="pointer-events-auto hidden px-3.5 py-2 bg-slate-50/95 dark:bg-[#1e2432]/95 backdrop-blur-md border-t border-slate-200/70 dark:border-[#343e52]"></div>
-
-            <!-- Fixed Mobile 3-Tab Bottom Bar -->
-            <nav
-              aria-label="Navegación móvil"
-              class="pointer-events-auto grid grid-cols-3 border-t border-slate-200/90 dark:border-[#343e52] bg-white/97 dark:bg-[#242c3c]/97 backdrop-blur-md pb-safe-bar pt-1 px-2"
-            >
-              ${this.renderTabButtons('mobile')}
-            </nav>
+            <!-- Mobile Mini-Player -->
+            <div data-mobile-mini-player class="pointer-events-auto hidden px-3.5 py-2 bg-neutral-50/95 dark:bg-[#0f0f0f]/95 backdrop-blur-xl border-t border-neutral-200 dark:border-neutral-800"></div>
           </div>
+
+          <!-- Fixed Mobile 3-Tab Bottom Bar -->
+          <nav
+            aria-label="Navegación móvil"
+            class="lg:hidden fixed inset-x-0 bottom-0 z-40 h-[calc(64px+env(safe-area-inset-bottom,0px))] pb-safe grid grid-cols-3 gap-1 px-2 py-1.5 backdrop-blur-xl bg-white/95 dark:bg-[#171717]/95 border-t border-neutral-200 dark:border-neutral-800"
+          >
+            ${this.renderTabButtons('mobile')}
+          </nav>
         </main>
 
-        <!-- Clean Centered Splash Screen (when country is already saved) -->
+        <!-- Clean Centered Splash Screen -->
         <div
           data-splash
-          class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-slate-50 dark:bg-[#1e2432] p-6"
+          class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-neutral-100 dark:bg-[#0f0f0f] p-6"
         >
           ${renderSplashIcon()}
-          <div class="w-7 h-7 rounded-full border-[3px] border-slate-200 dark:border-[#343e52] border-t-emerald-700 dark:border-t-[#6ee7b7] animate-spinner" role="status" aria-label="Cargando"></div>
+          <div class="w-7 h-7 rounded-full border-[3px] border-neutral-300 dark:border-neutral-800 border-t-neutral-900 dark:border-t-white animate-spinner" role="status" aria-label="Cargando"></div>
         </div>
 
         <!-- Country Picker & iOS Guide Modals -->
@@ -268,7 +259,8 @@ class RadioApp {
     this.desktopContentEl = this.root.querySelector('[data-desktop-content]')!;
     this.mobileContentEl = this.root.querySelector('[data-mobile-content]')!;
     this.mobileSheetEl = this.root.querySelector('[data-mobile-sheet]')!;
-    this.sheetToggleIconEl = this.root.querySelector('[data-sheet-toggle-icon]')!;
+    this.sheetTitleEl = this.root.querySelector('[data-sheet-title]')!;
+    this.sheetCountEl = this.root.querySelector('[data-sheet-count]')!;
     this.mobileMiniSlot = this.root.querySelector('[data-mobile-mini-player]')!;
     this.desktopMiniSlot = this.root.querySelector('[data-desktop-mini-player]')!;
     this.countryBtnEl = this.root.querySelector('[data-country-btn]')!;
@@ -277,7 +269,7 @@ class RadioApp {
     this.gpsBtnEl = this.root.querySelector('[data-gps-btn]')!;
 
     this.updateThemeIcon();
-    this.updateSheetToggleIcon();
+    this.updateSheetHeaderMeta();
   }
 
   private renderCategoryButtons(): string {
@@ -293,10 +285,10 @@ class RadioApp {
       <button
         type="button"
         data-category="${cat.id}"
-        class="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+        class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
           this.activeCategory === cat.id
-            ? 'bg-emerald-700 text-white shadow-xs dark:bg-[#6ee7b7] dark:text-[#1e2432]'
-            : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a3346] active:scale-[0.97] active:bg-slate-200 dark:active:bg-[#343e52]'
+            ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+            : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
         }"
       >
         ${cat.label}
@@ -310,7 +302,7 @@ class RadioApp {
     const tabs: Array<{id: TabId; label: string; icon: string}> = [
       {id: 'explore', label: 'Explorar', icon: icons.compass('w-5 h-5')},
       {id: 'top', label: 'Top', icon: icons.trending('w-5 h-5')},
-      {id: 'favorites', label: 'Favoritas', icon: icons.heart('w-5 h-5', this.activeTab === 'favorites')},
+      {id: 'favorites', label: 'Favoritas', icon: icons.heart('w-5 h-5', false)},
     ];
     return tabs
       .map((t) => {
@@ -319,16 +311,14 @@ class RadioApp {
         <button
           type="button"
           data-tab-${target}="${t.id}"
-          class="min-h-[50px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors select-none rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+          class="min-h-[44px] w-full py-1 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-all duration-150 active:scale-[0.98] select-none rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
             active
-              ? 'text-emerald-700 dark:text-[#6ee7b7]'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+              ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-[#1c1c1c]'
           }"
         >
-          <span class="px-3.5 py-1 rounded-full transition-colors ${
-            active ? 'bg-emerald-50 dark:bg-[#2a3a3a]' : ''
-          }">${t.icon}</span>
-          <span>${t.label}</span>
+          ${t.icon}
+          <span class="whitespace-nowrap leading-none">${t.label}</span>
         </button>
       `;
       })
@@ -462,24 +452,25 @@ class RadioApp {
   private refreshCategoryButtons(): void {
     this.root.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((btn) => {
       const active = btn.dataset.category === this.activeCategory;
-      btn.className = `min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] ${
+      btn.className = `min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
         active
-          ? 'bg-emerald-700 text-white shadow-xs dark:bg-[#6ee7b7] dark:text-[#1e2432]'
-          : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a3346] active:scale-[0.97] active:bg-slate-200 dark:active:bg-[#343e52]'
+          ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+          : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
       }`;
     });
   }
 
   private refreshTabButtons(): void {
     const desktopNav = this.root.querySelector('aside nav');
-    const mobileNav = this.root.querySelector('main nav');
+    const mobileNav = this.root.querySelector('main > nav');
     if (desktopNav) desktopNav.innerHTML = this.renderTabButtons('desktop');
     if (mobileNav) mobileNav.innerHTML = this.renderTabButtons('mobile');
     this.bindTabListeners();
   }
 
   private updateThemeIcon(): void {
-    this.themeBtnEl.innerHTML = this.theme === 'dark' ? icons.sun('w-5 h-5 text-[#fde68a]') : icons.moon('w-5 h-5');
+    this.themeBtnEl.innerHTML =
+      this.theme === 'dark' ? icons.sun('w-5 h-5 text-white') : icons.moon('w-5 h-5 text-neutral-950');
   }
 
   private bindSheetGestures(): void {
@@ -502,7 +493,7 @@ class RadioApp {
       if (!dragging) return;
       const dy = startY - e.clientY;
       if (Math.abs(dy) > 4) moved = true;
-      const maxH = window.innerHeight * 0.82;
+      const maxH = window.innerHeight * 0.78;
       const minH = 56;
       const nextH = Math.max(minH, Math.min(maxH, startHeight + dy));
       this.mobileSheetEl.style.height = `${nextH}px`;
@@ -514,7 +505,6 @@ class RadioApp {
       this.mobileSheetEl.style.transition = '';
 
       if (!moved) {
-        // Cycle min -> mid -> full -> min
         const next: SheetHeight =
           this.sheetHeight === 'min' ? 'mid' : this.sheetHeight === 'mid' ? 'full' : 'min';
         this.setSheetHeight(next);
@@ -524,7 +514,7 @@ class RadioApp {
       const currentH = this.mobileSheetEl.getBoundingClientRect().height;
       const ratio = currentH / window.innerHeight;
       if (ratio < 0.22) this.setSheetHeight('min');
-      else if (ratio < 0.62) this.setSheetHeight('mid');
+      else if (ratio < 0.56) this.setSheetHeight('mid');
       else this.setSheetHeight('full');
     };
 
@@ -540,22 +530,37 @@ class RadioApp {
     });
   }
 
-  private updateSheetToggleIcon(): void {
-    if (!this.sheetToggleIconEl) return;
-    this.sheetToggleIconEl.style.transform = this.sheetHeight === 'min' ? 'rotate(180deg)' : 'rotate(0deg)';
-    this.sheetToggleIconEl.style.transition = 'transform 180ms ease';
+  private updateSheetHeaderMeta(): void {
+    if (!this.sheetTitleEl || !this.sheetCountEl) return;
+    if (this.selectedStation) {
+      this.sheetTitleEl.textContent = this.selectedStation.name;
+      this.sheetCountEl.textContent =
+        this.selectedStation.bitrate > 0 ? `${this.selectedStation.bitrate} kbps` : this.selectedStation.codec || 'FM';
+      return;
+    }
+    if (this.activeTab === 'favorites') {
+      const favCount = Object.keys(this.favorites).length;
+      this.sheetTitleEl.textContent = 'Favoritas';
+      this.sheetCountEl.textContent = String(favCount);
+    } else if (this.activeTab === 'top') {
+      this.sheetTitleEl.textContent = 'Ranking Top';
+      this.sheetCountEl.textContent = String(Math.min(50, this.filteredStations.length));
+    } else {
+      this.sheetTitleEl.textContent = 'Emisoras';
+      this.sheetCountEl.textContent = String(this.filteredStations.length);
+    }
   }
 
   private setSheetHeight(height: SheetHeight): void {
     this.sheetHeight = height;
     const hasPlayer = Boolean(this.player?.getCurrentStation());
     const mapHeight: Record<SheetHeight, string> = {
-      min: '52px',
-      mid: '44dvh',
-      full: hasPlayer ? 'min(58dvh, calc(100dvh - 295px))' : 'min(64dvh, calc(100dvh - 210px))',
+      min: '56px',
+      mid: '42dvh',
+      full: hasPlayer ? 'min(56dvh, calc(100dvh - 300px))' : 'min(62dvh, calc(100dvh - 230px))',
     };
     this.mobileSheetEl.style.height = mapHeight[height];
-    this.updateSheetToggleIcon();
+    this.updateSheetHeaderMeta();
   }
 
   private async bootstrap(): Promise<void> {
@@ -842,6 +847,7 @@ class RadioApp {
       },
     };
 
+    this.updateSheetHeaderMeta();
     renderPanelContent(this.desktopContentEl, state, actions);
     renderPanelContent(this.mobileContentEl, state, actions);
   }

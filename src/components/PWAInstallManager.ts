@@ -53,7 +53,7 @@ export class PWAInstallManager {
         data-action="pwa-install"
         aria-label="Instalar aplicación"
         title="${this.isIOS ? 'Instalar en iOS' : 'Instalar app'}"
-        class="min-h-[44px] px-3 rounded-2xl border border-slate-200/90 dark:border-[#343e52] bg-white/95 dark:bg-[#242c3c]/95 backdrop-blur-md shadow-sm flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-[#6ee7b7] hover:bg-slate-50 dark:hover:bg-[#2a3346] active:bg-slate-100 dark:active:bg-[#343e52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7] transition-colors whitespace-nowrap shrink-0"
+        class="h-11 w-11 sm:w-auto sm:px-3.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap shrink-0 select-none"
       >
         ${icons.download('w-4 h-4')}
         <span class="hidden sm:inline">Instalar</span>
@@ -88,25 +88,25 @@ export class PWAInstallManager {
     }
 
     this.modalRoot.innerHTML = `
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 dark:bg-black/65 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
-        <div class="w-full max-w-sm rounded-3xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-6 shadow-2xl">
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+        <div class="w-full max-w-sm rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] p-6 shadow-2xl">
           <div class="flex items-start justify-between gap-3">
-            <h2 id="ios-install-title" class="text-lg font-bold text-slate-900 dark:text-slate-100">Instalar en iPhone o iPad</h2>
-            <button type="button" data-action="close-ios" aria-label="Cerrar" class="min-w-[40px] min-h-[40px] -mr-2 -mt-2 rounded-xl flex items-center justify-center text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7]">
+            <h2 id="ios-install-title" class="text-lg font-bold text-neutral-950 dark:text-white">Instalar en iPhone o iPad</h2>
+            <button type="button" data-action="close-ios" aria-label="Cerrar" class="h-11 w-11 -mr-2 -mt-2 rounded-xl flex items-center justify-center text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
               ${icons.x('w-5 h-5')}
             </button>
           </div>
-          <ol class="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <ol class="mt-4 space-y-3 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
             <li class="flex gap-2.5">
-              <span class="font-mono-num font-semibold text-emerald-700 dark:text-[#6ee7b7]">1.</span>
+              <span class="font-mono-num font-semibold text-neutral-950 dark:text-white">1.</span>
               <span>Pulsa el botón <strong>Compartir</strong> en la barra inferior o superior de Safari.</span>
             </li>
             <li class="flex gap-2.5">
-              <span class="font-mono-num font-semibold text-emerald-700 dark:text-[#6ee7b7]">2.</span>
+              <span class="font-mono-num font-semibold text-neutral-950 dark:text-white">2.</span>
               <span>Desliza hacia abajo y selecciona <strong>Añadir a pantalla de inicio</strong>.</span>
             </li>
           </ol>
-          <button type="button" data-action="close-ios" class="mt-5 w-full min-h-[44px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white dark:bg-[#6ee7b7] dark:hover:bg-[#5cd8a8] dark:active:bg-[#4ac998] dark:text-[#1e2432] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-[#6ee7b7]">
+          <button type="button" data-action="close-ios" class="mt-5 w-full min-h-[44px] rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white">
             Entendido
           </button>
         </div>
