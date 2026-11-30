@@ -149,7 +149,7 @@ export class CountryPickerModal {
           }"
         >
           <span class="flex items-center gap-2.5 min-w-0">
-            <span class="text-lg leading-none shrink-0 mono-grayscale" aria-hidden="true">${c.flag}</span>
+            <span class="text-lg leading-none shrink-0" aria-hidden="true">${c.flag}</span>
             <span class="text-sm font-semibold truncate">${escapeHtml(c.name)}</span>
           </span>
           <span class="font-mono-num text-xs shrink-0 ${

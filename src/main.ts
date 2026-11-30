@@ -151,7 +151,7 @@ class RadioApp {
                   data-country-btn
                   class="pointer-events-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2 text-sm font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap shrink-0 select-none"
                 >
-                  <span data-country-flag class="mono-grayscale" aria-hidden="true">🌍</span>
+                  <span data-country-flag aria-hidden="true">🌍</span>
                   <span data-country-label class="max-w-[140px] sm:max-w-[200px] truncate">Elegir país</span>
                   ${icons.chevronDown('w-4 h-4 text-neutral-500 dark:text-neutral-400')}
                 </button>
