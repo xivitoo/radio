@@ -139,6 +139,7 @@ class RadioApp {
 
         <!-- Main Map & Floating Controls Area -->
         <main class="flex-1 relative h-full min-w-0 overflow-hidden">
+          <h1 class="sr-only">Radio by XivIoT – Radio Online en Directo y Mapa Mundial</h1>
           <div data-map-container class="absolute inset-0"></div>
 
           <!-- Top Centered Floating Bar (NO floating logo on map) -->
@@ -729,11 +730,33 @@ class RadioApp {
     }
   }
 
+  private updatePageSeo(station: Station | null): void {
+    const defaultTitle = 'Radio by XivIoT – Radio Online en Directo y Mapa Mundial';
+    const defaultDesc =
+      'Escucha miles de emisoras en directo gratis con Radio by XivIoT, explora el mapa mundial interactivo, envía audio a Google Nest y guarda tus favoritas.';
+    const title = station ? `${station.name} · Radio by XivIoT` : defaultTitle;
+    const desc = station
+      ? `Escucha ${station.name} en directo gratis en Radio by XivIoT${station.state || station.country ? ` (${[station.state, station.country].filter(Boolean).join(', ')})` : ''}.`
+      : defaultDesc;
+    const url = station
+      ? `${window.location.origin}${window.location.pathname}?emisora=${encodeURIComponent(station.stationuuid)}`
+      : `${window.location.origin}${window.location.pathname}`;
+
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', desc);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+  }
+
   private handleSelectStation(station: Station, fromList: boolean): void {
     this.selectedStation = station;
     this.copiedFeedback = false;
     this.map.setSelectedStation(station.stationuuid);
-    document.title = `${station.name} · Radio by XivIoT`;
+    this.updatePageSeo(station);
 
     if (station.geo_lat !== null && station.geo_long !== null) {
       this.map.flyTo(station.geo_lat, station.geo_long, fromList ? 10 : undefined);
@@ -748,7 +771,7 @@ class RadioApp {
 
   private handlePlayStation(station: Station): void {
     this.recents = pushRecentStation(station);
-    document.title = `${station.name} · Radio by XivIoT`;
+    this.updatePageSeo(station);
     this.player.playStation(station);
   }
 
@@ -788,7 +811,7 @@ class RadioApp {
       onPlayStation: (st) => this.handlePlayStation(st),
       onCastStation: (st) => {
         this.recents = pushRecentStation(st);
-        document.title = `${st.name} · Radio by XivIoT`;
+        this.updatePageSeo(st);
         void this.player.castStation(st);
       },
       onDismissCastHint: () => {
@@ -797,6 +820,7 @@ class RadioApp {
       onBackFromDetail: () => {
         this.selectedStation = null;
         this.map.setSelectedStation(null);
+        this.updatePageSeo(this.player.getCurrentStation());
         this.renderPanels();
       },
       onToggleFavoriteWithTag: (st, tag) => {

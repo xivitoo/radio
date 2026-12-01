@@ -14,9 +14,9 @@ function buildManifestJson(basePath: string): string {
   const manifest = {
     id: basePath,
     name: 'Radio by XivIoT',
-    short_name: 'Radio XivIoT',
+    short_name: 'Radio by XivIoT',
     description:
-      'Escucha emisoras de radio en directo de todo el mundo, explora el mapa interactivo y guarda tus favoritas.',
+      'Escucha miles de emisoras en directo gratis con Radio by XivIoT, explora el mapa mundial interactivo, envía audio a Google Nest y guarda tus favoritas.',
     start_url: basePath,
     scope: basePath,
     display: 'standalone',
