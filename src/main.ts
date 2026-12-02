@@ -2,6 +2,7 @@ import './index.css';
 import {AudioPlayerController} from './components/AudioPlayer';
 import {CanvasMap} from './components/CanvasMap';
 import {CountryPickerModal} from './components/CountryPickerModal';
+import {KofiDonationToast, renderKofiFooterBar} from './components/KofiDonationToast';
 import {PWAInstallManager} from './components/PWAInstallManager';
 import {type PanelActions, type PanelViewState, renderPanelContent} from './components/StationPanelContent';
 import {COUNTRY_CENTROIDS, FEATURED_COUNTRIES, countryCodeToFlag} from './constants';
@@ -80,6 +81,7 @@ class RadioApp {
   private player!: AudioPlayerController;
   private countryPicker!: CountryPickerModal;
   private pwaInstall!: PWAInstallManager;
+  private kofiToast!: KofiDonationToast;
 
   // DOM refs
   private splashEl!: HTMLElement;
@@ -135,6 +137,8 @@ class RadioApp {
           <nav aria-label="Secciones principales" class="grid grid-cols-3 gap-1.5 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] shrink-0 p-2">
             ${this.renderTabButtons('desktop')}
           </nav>
+
+          ${renderKofiFooterBar(false)}
         </aside>
 
         <!-- Main Map & Floating Controls Area -->
@@ -226,11 +230,16 @@ class RadioApp {
               </div>
 
               <div data-mobile-content class="flex-1 min-h-0 native-scroll px-4 pb-3"></div>
+
+              ${renderKofiFooterBar(true)}
             </section>
 
             <!-- Mobile Mini-Player -->
             <div data-mobile-mini-player class="pointer-events-auto hidden px-3.5 py-2 bg-neutral-50/95 dark:bg-[#0f0f0f]/95 backdrop-blur-xl border-t border-neutral-200 dark:border-neutral-800"></div>
           </div>
+
+          <!-- Floating Non-Intrusive Ko-fi Donation Notification -->
+          <div data-kofi-toast class="hidden"></div>
 
           <!-- Fixed Mobile 3-Tab Bottom Bar -->
           <nav
@@ -379,6 +388,8 @@ class RadioApp {
       this.root.querySelector<HTMLElement>('[data-pwa-slot]')!,
       this.root.querySelector<HTMLElement>('[data-ios-modal]')!
     );
+
+    this.kofiToast = new KofiDonationToast(this.root.querySelector<HTMLElement>('[data-kofi-toast]')!);
 
     this.bindGlobalControls();
     this.bindSheetGestures();

@@ -10,6 +10,9 @@ export const RADIO_MIRRORS = [
 
 export const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
+export const KOFI_DONATION_URL = 'https://ko-fi.com/U1D02BMLEE';
+export const KOFI_DONATION_LABEL = 'Donación';
+
 export const QUICK_FAVORITE_TAGS = ['🏠 Casa', '🚗 Coche', '💼 Trabajo'] as const;
 
 export const FEATURED_COUNTRIES: CountryItem[] = [
