@@ -6,5 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
-public/assets/aistudio/Podcast_Talk_Show_Logo_in_Brown_and_Black_Modern_Playful_Style_4fce0651.png
 public/assets/aistudio/radio_d6841eaa.jpg
+public/assets/aistudio/Podcast_Talk_Show_Logo_in_Brown_and_Black_Modern_Playful_Style_4fce0651.png

@@ -37,7 +37,7 @@ import type {
 } from './types';
 import {escapeHtml} from './utils/geo';
 import {icons} from './utils/icons';
-import {renderAppLogo, renderSplashIcon} from './utils/logo';
+import {renderAppLogo, renderBackToSuiteLink, renderSplashIcon} from './utils/logo';
 
 const BASE_URL = (import.meta.env.BASE_URL as string | undefined) || '/';
 
@@ -125,9 +125,13 @@ class RadioApp {
       <div class="relative h-[100dvh] w-full overflow-hidden lg:flex bg-neutral-100 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
         <!-- Desktop Left Sidebar -->
         <aside class="hidden lg:flex lg:w-[410px] lg:shrink-0 lg:h-full flex-col border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] z-20">
-          <!-- Header: ONLY square rounded logo -->
-          <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0 flex items-center">
-            ${renderAppLogo('h-11 w-11')}
+          <!-- Header: Brand + Back to Suite -->
+          <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${renderAppLogo('h-11 w-11')}
+              <span class="text-sm font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
+            </div>
+            ${renderBackToSuiteLink('default')}
           </div>
 
           <div data-desktop-content class="flex-1 min-h-0 native-scroll px-5 py-4"></div>
@@ -146,9 +150,18 @@ class RadioApp {
           <h1 class="sr-only">Radio by XivIoT – Radio Online en Directo y Mapa Mundial</h1>
           <div data-map-container class="absolute inset-0"></div>
 
-          <!-- Top Centered Floating Bar (NO floating logo on map) -->
-          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 pt-safe px-4 sm:px-5 lg:px-6">
-            <div class="mx-auto max-w-4xl flex flex-col gap-2.5">
+          <!-- Top Centered Floating Bar (NO floating logo on desktop map) -->
+          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 pt-safe px-3 sm:px-5 lg:px-6">
+            <div class="mx-auto max-w-4xl flex flex-col gap-2">
+              <!-- Mobile Compact Header Row: Brand + Back to Suite -->
+              <div class="pointer-events-auto lg:hidden flex items-center justify-between gap-2 rounded-2xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 px-2.5 py-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${renderAppLogo('h-8 w-8')}
+                  <span class="text-xs font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
+                </div>
+                ${renderBackToSuiteLink('compact')}
+              </div>
+
               <!-- Row 1: Compact Country Selector (left) + Square Action Buttons (right) -->
               <div class="flex items-center justify-between gap-2.5">
                 <button
@@ -210,7 +223,7 @@ class RadioApp {
               data-mobile-sheet
               aria-label="Lista de emisoras"
               class="pointer-events-auto flex flex-col rounded-t-3xl border-t border-x border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl shadow-2xl sheet-spring overflow-hidden"
-              style="height: min(62dvh, calc(100dvh - 230px));"
+              style="height: min(58dvh, calc(100dvh - 275px));"
             >
               <!-- Touch Drag Handle + Brief Title Left + Tabular Meta Right -->
               <div
@@ -253,10 +266,20 @@ class RadioApp {
         <!-- Clean Centered Splash Screen -->
         <div
           data-splash
-          class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-neutral-100 dark:bg-[#0f0f0f] p-6"
+          class="hidden fixed inset-0 z-50 flex flex-col items-center justify-between bg-neutral-100 dark:bg-[#0f0f0f] pt-safe pb-safe p-4 sm:p-6"
         >
-          ${renderSplashIcon()}
-          <div class="w-7 h-7 rounded-full border-[3px] border-neutral-300 dark:border-neutral-800 border-t-neutral-900 dark:border-t-white animate-spinner" role="status" aria-label="Cargando"></div>
+          <header class="w-full max-w-3xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${renderAppLogo('h-10 w-10')}
+              <span class="text-sm font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
+            </div>
+            ${renderBackToSuiteLink('default')}
+          </header>
+          <div class="flex flex-col items-center justify-center gap-5 my-auto">
+            ${renderSplashIcon()}
+            <div class="w-7 h-7 rounded-full border-[3px] border-neutral-300 dark:border-neutral-800 border-t-neutral-900 dark:border-t-white animate-spinner" role="status" aria-label="Cargando"></div>
+          </div>
+          <div class="h-11" aria-hidden="true"></div>
         </div>
 
         <!-- Country Picker & iOS Guide Modals -->
@@ -568,8 +591,8 @@ class RadioApp {
     const hasPlayer = Boolean(this.player?.getCurrentStation());
     const mapHeight: Record<SheetHeight, string> = {
       min: '56px',
-      mid: '42dvh',
-      full: hasPlayer ? 'min(56dvh, calc(100dvh - 300px))' : 'min(62dvh, calc(100dvh - 230px))',
+      mid: '38dvh',
+      full: hasPlayer ? 'min(52dvh, calc(100dvh - 340px))' : 'min(58dvh, calc(100dvh - 275px))',
     };
     this.mobileSheetEl.style.height = mapHeight[height];
     this.updateSheetHeaderMeta();

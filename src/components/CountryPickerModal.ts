@@ -1,7 +1,7 @@
 import type {CountryItem} from '../types';
 import {escapeHtml} from '../utils/geo';
 import {icons} from '../utils/icons';
-import {renderAppLogo} from '../utils/logo';
+import {renderAppLogo, renderBackToSuiteLink} from '../utils/logo';
 
 export interface CountryPickerOptions {
   root: HTMLElement;
@@ -69,16 +69,22 @@ export class CountryPickerModal {
     this.root.innerHTML = `
       <div class="fixed inset-0 z-50 flex flex-col bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md pt-safe pb-safe" role="dialog" aria-modal="true" aria-label="Seleccionar país">
         <div class="w-full max-w-3xl mx-auto flex flex-col flex-1 min-h-0 px-4 sm:px-6">
-          <!-- Header: ONLY square rounded logo + optional close button -->
-          <div class="flex items-center justify-between py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-            ${renderAppLogo('h-11 w-11')}
-            ${
-              this.allowDismiss
-                ? `<button type="button" data-action="close-modal" aria-label="Cerrar selector de país" class="h-11 w-11 rounded-xl flex items-center justify-center border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150">
-                    ${icons.x('w-5 h-5')}
-                  </button>`
-                : ''
-            }
+          <!-- Header: logo + Back to Suite + optional close button -->
+          <div class="flex items-center justify-between gap-3 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${renderAppLogo('h-11 w-11')}
+              <span class="text-sm font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${renderBackToSuiteLink('default')}
+              ${
+                this.allowDismiss
+                  ? `<button type="button" data-action="close-modal" aria-label="Cerrar selector de país" class="h-11 w-11 rounded-xl flex items-center justify-center border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 shrink-0">
+                      ${icons.x('w-5 h-5')}
+                    </button>`
+                  : ''
+              }
+            </div>
           </div>
 
           <!-- Clean top search -->
