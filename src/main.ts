@@ -5,7 +5,7 @@ import {CountryPickerModal} from './components/CountryPickerModal';
 import {KofiDonationToast, renderKofiFooterBar} from './components/KofiDonationToast';
 import {PWAInstallManager} from './components/PWAInstallManager';
 import {type PanelActions, type PanelViewState, renderPanelContent} from './components/StationPanelContent';
-import {COUNTRY_CENTROIDS, FEATURED_COUNTRIES, countryCodeToFlag} from './constants';
+import {CANONICAL_APP_URL, COUNTRY_CENTROIDS, FEATURED_COUNTRIES, countryCodeToFlag} from './constants';
 import {
   fetchStationByUuid,
   loadCountriesList,
@@ -772,9 +772,12 @@ class RadioApp {
     const desc = station
       ? `Escucha ${station.name} en directo gratis en Radio by XivIoT${station.state || station.country ? ` (${[station.state, station.country].filter(Boolean).join(', ')})` : ''}.`
       : defaultDesc;
-    const url = station
-      ? `${window.location.origin}${window.location.pathname}?emisora=${encodeURIComponent(station.stationuuid)}`
-      : `${window.location.origin}${window.location.pathname}`;
+
+    const isCanonicalHost = window.location.hostname === 'xiviot.com' || window.location.hostname === 'www.xiviot.com';
+    const baseCanonical = isCanonicalHost
+      ? `${window.location.origin}${window.location.pathname}`
+      : CANONICAL_APP_URL;
+    const url = station ? `${baseCanonical}?emisora=${encodeURIComponent(station.stationuuid)}` : baseCanonical;
 
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
@@ -783,7 +786,10 @@ class RadioApp {
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', desc);
+    document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', url);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('link[rel="alternate"][hreflang="es"]')?.setAttribute('href', url);
+    document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.setAttribute('href', url);
   }
 
   private handleSelectStation(station: Station, fromList: boolean): void {

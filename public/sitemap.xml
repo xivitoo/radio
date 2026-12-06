@@ -4,13 +4,14 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://xivitoo.github.io/radio/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://xiviot.com/radio/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://xivitoo.github.io/radio/og-image.png</image:loc>
+      <image:loc>https://xiviot.com/radio/og-image.png</image:loc>
       <image:title>Radio by XivIoT – Radio Online en Directo y Mapa Mundial</image:title>
+      <image:caption>Mapa mundial interactivo y reproductor gratuito de emisoras de radio online en directo en Radio by XivIoT</image:caption>
     </image:image>
   </url>
 </urlset>

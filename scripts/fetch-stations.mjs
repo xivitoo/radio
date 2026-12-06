@@ -17,7 +17,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_FILE = path.join(ROOT_DIR, 'public', 'data', 'stations-es.json');
 const OUT_STREAM_JSON = path.join(ROOT_DIR, 'public', 'stream.json');
 const OUT_M3U = path.join(ROOT_DIR, 'public', 'radio.m3u');
-const PUBLIC_BASE_URL = 'https://xivitoo.github.io/radio/';
+const PUBLIC_BASE_URL = 'https://xiviot.com/radio/';
 
 const MIRRORS = [
   'https://de1.api.radio-browser.info',
@@ -27,7 +27,7 @@ const MIRRORS = [
   'https://all.api.radio-browser.info',
 ];
 
-const USER_AGENT = 'RadioByXivIoT-StaticSync/1.0 (+https://xivitoo.github.io/radio/)';
+const USER_AGENT = 'RadioByXivIoT-StaticSync/1.0 (+https://xiviot.com/radio/)';
 
 async function fetchJsonWithMirrors(endpoint) {
   let lastError = null;

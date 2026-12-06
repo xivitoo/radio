@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const USER_AGENT = 'RadioByXivIoT/1.0 (+https://xivitoo.github.io/radio/)';
+const USER_AGENT = 'RadioByXivIoT/1.0 (+https://xiviot.com/radio/)';
 const RADIO_MIRRORS = [
   'https://de1.api.radio-browser.info',
   'https://nl1.api.radio-browser.info',

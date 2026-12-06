@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xivitoo.github.io/radio/sitemap.xml
+Sitemap: https://xiviot.com/radio/sitemap.xml
