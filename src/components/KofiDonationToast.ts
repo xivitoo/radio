@@ -7,8 +7,8 @@ const REPEAT_DELAY_MS = 600_000; // 10 minutos
 export function renderKofiFooterBar(compact = false): string {
   const padCls = compact ? 'px-4 py-2' : 'px-4 py-2.5';
   return `
-    <footer class="${padCls} border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/90 dark:bg-[#141414] shrink-0 flex items-center justify-between gap-2">
-      <span class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 truncate">
+    <footer class="${padCls} border-t border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)] bg-[var(--md-surface-container-low)] shrink-0 flex items-center justify-between gap-2">
+      <span class="text-[11px] font-medium text-[var(--md-on-surface-variant)] truncate">
         Radio by XivIoT
       </span>
       <a
@@ -16,7 +16,7 @@ export function renderKofiFooterBar(compact = false): string {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="${KOFI_DONATION_LABEL} en Ko-fi (se abre en una nueva pestaña)"
-        class="min-h-[44px] px-3.5 rounded-xl inline-flex items-center justify-center gap-2 text-xs font-semibold border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap shrink-0 select-none"
+        class="h-10 min-h-[40px] px-3.5 rounded-full inline-flex items-center justify-center gap-2 text-xs font-semibold border border-[color-mix(in_srgb,var(--md-outline-variant)_50%,transparent)] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] hover:bg-[var(--md-secondary-container)] hover:text-[var(--md-on-secondary-container)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition whitespace-nowrap shrink-0 select-none"
       >
         ${icons.kofiCup('w-4 h-4')}
         <span>${KOFI_DONATION_LABEL}</span>
@@ -90,25 +90,25 @@ export class KofiDonationToast {
     }
 
     this.container.className =
-      'pointer-events-none fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom,0px))] lg:inset-x-auto lg:absolute lg:left-6 lg:bottom-6 lg:w-[360px] z-[45]';
+      'pointer-events-none fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom,0px))] lg:inset-x-auto lg:absolute lg:left-6 lg:bottom-6 lg:w-[360px] z-[45]';
 
     this.container.innerHTML = `
       <aside
         role="region"
         aria-live="polite"
         aria-label="Apoya a Radio by XivIoT"
-        class="pointer-events-auto rounded-2xl bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 shadow-2xl ring-1 ring-black/5 dark:ring-white/10 p-4 transition-all duration-200"
+        class="pointer-events-auto rounded-[24px] bg-[var(--md-surface-container-high)] md-border-subtle p-4 shadow-lg md-transition"
       >
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-start gap-3 min-w-0">
-            <div class="h-10 w-10 rounded-xl bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-950 dark:text-white shrink-0">
+            <div class="h-10 w-10 rounded-2xl bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)] flex items-center justify-center shrink-0">
               ${icons.kofiCup('w-5 h-5')}
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-bold text-neutral-950 dark:text-white leading-snug">
+              <p class="text-sm font-bold text-[var(--md-on-surface)] leading-snug">
                 ¿Te gusta Radio by XivIoT?
               </p>
-              <p class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <p class="mt-0.5 text-xs text-[var(--md-on-surface-variant)] leading-relaxed">
                 Tu apoyo nos ayuda a mantener el proyecto gratuito, rápido y sin publicidad.
               </p>
             </div>
@@ -118,7 +118,7 @@ export class KofiDonationToast {
             type="button"
             data-kofi-close
             aria-label="Cerrar aviso de donación"
-            class="h-11 w-11 min-h-[44px] min-w-[44px] -mr-2 -mt-2 rounded-xl flex items-center justify-center text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 shrink-0"
+            class="h-11 w-11 min-h-[44px] min-w-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-highest)] hover:text-[var(--md-on-surface)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition shrink-0"
           >
             ${icons.x('w-5 h-5')}
           </button>
@@ -130,7 +130,7 @@ export class KofiDonationToast {
             target="_blank"
             rel="noopener noreferrer"
             data-kofi-donate
-            class="flex-1 min-h-[44px] px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs font-semibold bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap select-none"
+            class="flex-1 min-h-[44px] px-4 rounded-full inline-flex items-center justify-center gap-2 text-xs font-semibold bg-[var(--md-primary)] text-[var(--md-on-primary)] hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--md-primary)] md-transition whitespace-nowrap select-none"
           >
             ${icons.kofiCup('w-4 h-4')}
             <span>${KOFI_DONATION_LABEL}</span>
@@ -139,7 +139,7 @@ export class KofiDonationToast {
           <button
             type="button"
             data-kofi-later
-            class="min-h-[44px] px-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap shrink-0 select-none"
+            class="min-h-[44px] px-4 rounded-full border border-[color-mix(in_srgb,var(--md-outline-variant)_55%,transparent)] bg-[var(--md-surface-container-lowest)] text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-highest)] hover:text-[var(--md-on-surface)] text-xs font-semibold active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition whitespace-nowrap shrink-0 select-none"
           >
             Ahora no
           </button>

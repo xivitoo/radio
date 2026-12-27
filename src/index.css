@@ -1,28 +1,131 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Material Design 3 — XivIoT "Adriatic Teal" */
+:root {
+  --md-primary: #006a6a;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #cce8e7;
+  --md-on-primary-container: #051f1f;
+
+  --md-secondary: #4a6363;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #d5e6e5;
+  --md-on-secondary-container: #142d2d;
+
+  --md-tertiary: #4b607c;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #d3e4ff;
+  --md-on-tertiary-container: #041c35;
+
+  --md-surface: #f4fbf9;
+  --md-surface-dim: #d5dbd9;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #edf5f3;
+  --md-surface-container: #e6efed;
+  --md-surface-container-high: #e0e9e7;
+  --md-surface-container-highest: #dae3e1;
+
+  --md-on-surface: #161d1c;
+  --md-on-surface-variant: #3f4948;
+  --md-outline: #6f7978;
+  --md-outline-variant: #bfc9c7;
+
+  --md-success: #1e6b47;
+  --md-success-container: #d2f0df;
+  --md-on-success-container: #0b3420;
+
+  --md-warning: #7a5600;
+  --md-warning-container: #fbe7be;
+  --md-on-warning-container: #3b2600;
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  --md-scrim: rgba(14, 21, 20, 0.45);
+  --md-bar-glass: rgba(244, 251, 249, 0.88);
+  --md-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  color-scheme: light;
+}
+
+.dark {
+  --md-primary: #80d5d4;
+  --md-on-primary: #003737;
+  --md-primary-container: #004f4f;
+  --md-on-primary-container: #9cf1f0;
+
+  --md-secondary: #b0cccb;
+  --md-on-secondary: #1b3534;
+  --md-secondary-container: #324b4b;
+  --md-on-secondary-container: #cce8e7;
+
+  --md-tertiary: #b3c8e8;
+  --md-on-tertiary: #1c314b;
+  --md-tertiary-container: #334863;
+  --md-on-tertiary-container: #d3e4ff;
+
+  --md-surface: #0e1514;
+  --md-surface-dim: #0e1514;
+  --md-surface-container-lowest: #090f0f;
+  --md-surface-container-low: #161d1c;
+  --md-surface-container: #1a2120;
+  --md-surface-container-high: #252b2a;
+  --md-surface-container-highest: #2f3635;
+
+  --md-on-surface: #dde4e2;
+  --md-on-surface-variant: #bec9c7;
+  --md-outline: #899392;
+  --md-outline-variant: #3f4948;
+
+  --md-success: #86d8ad;
+  --md-success-container: #134a30;
+  --md-on-success-container: #b8f0d0;
+
+  --md-warning: #f0c66b;
+  --md-warning-container: #4f3800;
+  --md-on-warning-container: #fce5b3;
+
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #690005;
+  --md-on-error-container: #ffdad6;
+
+  --md-scrim: rgba(0, 0, 0, 0.6);
+  --md-bar-glass: rgba(14, 21, 20, 0.88);
+
+  color-scheme: dark;
+}
+
 @layer base {
-  :root {
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    color-scheme: light;
-  }
-
-  .dark {
-    color-scheme: dark;
-  }
-
   html,
   body {
     font-family: var(--font-sans);
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    overflow-x: clip;
     overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  button,
   input,
-  select,
-  textarea {
+  textarea,
+  select {
+    font-family: inherit;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  button {
     font-family: inherit;
   }
 }
@@ -32,50 +135,75 @@
   font-variant-numeric: tabular-nums;
 }
 
-.mono-grayscale {
-  filter: grayscale(100%);
+.md-transition {
+  transition-property: background-color, color, border-color, transform, opacity, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: var(--md-ease);
 }
 
-/* Discreet 4px neutral gray scrollbar on desktop; hidden on touch devices */
+.md-glass {
+  background-color: var(--md-bar-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.md-divider-list > * + * {
+  border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+}
+
+.md-border-subtle {
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+}
+
+/* Scroll oculto de estilo nativo (mantiene scroll táctil, rueda y teclado) */
+html,
+body,
 .native-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.native-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Scrollbar fina integrada con la paleta M3 (para listas extensas en escritorio) */
+.md-scrollbar {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(115, 115, 115, 0.35) transparent;
+  scrollbar-color: color-mix(in srgb, var(--md-outline-variant) 75%, transparent) transparent;
 }
 
-.native-scroll::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+.md-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.native-scroll::-webkit-scrollbar-track {
+.md-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.native-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(115, 115, 115, 0.35);
+.md-scrollbar::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--md-outline-variant) 75%, transparent);
   border-radius: 9999px;
 }
 
-.native-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(115, 115, 115, 0.55);
+.md-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--md-primary);
 }
 
-.dark .native-scroll {
-  scrollbar-color: rgba(163, 163, 163, 0.25) transparent;
-}
-
-.dark .native-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(163, 163, 163, 0.25);
-}
-
+/* En móvil táctil oculta también la scrollbar fina para aspecto nativo */
 @media (pointer: coarse) {
-  .native-scroll {
+  .md-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
-  .native-scroll::-webkit-scrollbar {
+  .md-scrollbar::-webkit-scrollbar {
     display: none;
   }
 }
@@ -85,13 +213,17 @@
 }
 
 .pt-safe {
-  padding-top: max(1rem, calc(0.75rem + env(safe-area-inset-top, 0px)));
+  padding-top: max(0.75rem, calc(0.5rem + env(safe-area-inset-top, 0px)));
 }
 
 .sheet-spring {
   transition:
-    height 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    height 240ms var(--md-ease),
+    transform 240ms var(--md-ease);
+}
+
+.md-slider {
+  accent-color: var(--md-tertiary);
 }
 
 @keyframes spinSlow {
@@ -111,5 +243,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

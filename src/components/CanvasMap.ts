@@ -101,7 +101,7 @@ export class CanvasMap {
 
     this.canvas = document.createElement('canvas');
     this.canvas.className =
-      'block w-full h-full touch-none select-none cursor-grab active:cursor-grabbing mono-grayscale';
+      'block w-full h-full touch-none select-none cursor-grab active:cursor-grabbing';
     this.canvas.setAttribute('aria-label', 'Mapa interactivo de emisoras de radio');
     this.container.appendChild(this.canvas);
 
@@ -109,13 +109,13 @@ export class CanvasMap {
     if (!ctx) throw new Error('Canvas 2D unavailable');
     this.ctx = ctx;
 
-    // Accessible monochrome frosted zoom controls
+    // Accessible M3 frosted glass zoom controls
     const zoomGroup = document.createElement('div');
     zoomGroup.className =
-      'absolute right-4 bottom-[calc(64px+env(safe-area-inset-bottom,0px)+68px)] lg:right-6 lg:bottom-6 z-20 flex flex-col gap-1.5';
+      'absolute right-4 bottom-[calc(76px+env(safe-area-inset-bottom,0px)+84px)] lg:right-6 lg:bottom-6 z-20 flex flex-col gap-2';
 
     const zoomBtnCls =
-      'h-11 w-11 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 select-none';
+      'h-11 w-11 rounded-full md-glass md-border-subtle flex items-center justify-center text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition select-none';
 
     this.zoomInBtn = document.createElement('button');
     this.zoomInBtn.type = 'button';
@@ -563,8 +563,9 @@ export class CanvasMap {
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
 
-    // Base background
-    ctx.fillStyle = this.theme === 'dark' ? '#0f0f0f' : '#f5f5f5';
+    // Base background matching M3 Adriatic Teal surface
+    const isDark = this.theme === 'dark';
+    ctx.fillStyle = isDark ? '#0e1514' : '#f4fbf9';
     ctx.fillRect(0, 0, this.width, this.height);
 
     const tileZ = Math.max(0, Math.min(18, Math.floor(this.zoom)));
@@ -591,11 +592,9 @@ export class CanvasMap {
       }
     }
 
-    // Subtle monochrome veil for dark-mode contrast
-    if (this.theme === 'dark') {
-      ctx.fillStyle = 'rgba(15, 15, 15, 0.22)';
-      ctx.fillRect(0, 0, this.width, this.height);
-    }
+    // Subtle Adriatic Teal tonal veil so map harmonizes with M3 surfaces
+    ctx.fillStyle = isDark ? 'rgba(14, 21, 20, 0.24)' : 'rgba(244, 251, 249, 0.14)';
+    ctx.fillRect(0, 0, this.width, this.height);
 
     // Render stations with spatial culling & grid decluttering
     this.markerHitboxes = [];
@@ -614,7 +613,7 @@ export class CanvasMap {
     };
     const toScreenY = (my: number) => this.height / 2 + (my - this.centerMy) * worldPx;
 
-    // User location pin (strict monochrome)
+    // User location pin (M3 primary Adriatic Teal)
     if (this.userLocation) {
       const {mx, my} = latLonToMercator(this.userLocation.lat, this.userLocation.lng);
       const ux = toScreenX(mx);
@@ -622,15 +621,15 @@ export class CanvasMap {
       if (ux >= -pad && ux <= this.width + pad && uy >= -pad && uy <= this.height + pad) {
         ctx.beginPath();
         ctx.arc(ux, uy, 14, 0, Math.PI * 2);
-        ctx.fillStyle = this.theme === 'dark' ? 'rgba(255, 255, 255, 0.22)' : 'rgba(10, 10, 10, 0.16)';
+        ctx.fillStyle = isDark ? 'rgba(128, 213, 212, 0.24)' : 'rgba(0, 106, 106, 0.18)';
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(ux, uy, 6, 0, Math.PI * 2);
-        ctx.fillStyle = this.theme === 'dark' ? '#ffffff' : '#0a0a0a';
+        ctx.fillStyle = isDark ? '#80d5d4' : '#006a6a';
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = this.theme === 'dark' ? '#0f0f0f' : '#ffffff';
+        ctx.strokeStyle = isDark ? '#0e1514' : '#ffffff';
         ctx.stroke();
       }
     }
@@ -664,21 +663,20 @@ export class CanvasMap {
       const highQuality = station.bitrate >= 128 || station.clickcount > 500;
       const radius = this.zoom >= 8 ? 7 : 5.8;
 
-      const fill =
-        this.theme === 'dark'
-          ? highQuality
-            ? '#fafafa'
-            : '#a3a3a3'
-          : highQuality
-            ? '#171717'
-            : '#737373';
+      const fill = isDark
+        ? highQuality
+          ? '#80d5d4'
+          : '#b0cccb'
+        : highQuality
+          ? '#006a6a'
+          : '#4a6363';
 
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.lineWidth = 1.75;
-      ctx.strokeStyle = this.theme === 'dark' ? '#0f0f0f' : '#ffffff';
+      ctx.strokeStyle = isDark ? '#0e1514' : '#ffffff';
       ctx.stroke();
 
       this.markerHitboxes.push({station, x, y, r: 22});
@@ -687,7 +685,7 @@ export class CanvasMap {
       }
     }
 
-    // Draw special (playing / selected / hovered) markers on top
+    // Draw special (playing / selected / hovered) markers on top with M3 tertiary audio accent
     for (const station of visibleSpecial) {
       const x = toScreenX(station.mx!);
       const y = toScreenY(station.my!);
@@ -695,28 +693,33 @@ export class CanvasMap {
 
       ctx.beginPath();
       ctx.arc(x, y, isPlaying ? 17 : 14, 0, Math.PI * 2);
-      ctx.fillStyle =
-        this.theme === 'dark'
-          ? isPlaying
-            ? 'rgba(255, 255, 255, 0.28)'
-            : 'rgba(255, 255, 255, 0.16)'
-          : isPlaying
-            ? 'rgba(10, 10, 10, 0.22)'
-            : 'rgba(10, 10, 10, 0.12)';
+      ctx.fillStyle = isDark
+        ? isPlaying
+          ? 'rgba(179, 200, 232, 0.30)'
+          : 'rgba(128, 213, 212, 0.22)'
+        : isPlaying
+          ? 'rgba(75, 96, 124, 0.24)'
+          : 'rgba(0, 106, 106, 0.16)';
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(x, y, isPlaying ? 9.5 : 8.5, 0, Math.PI * 2);
-      ctx.fillStyle = this.theme === 'dark' ? '#ffffff' : '#0a0a0a';
+      ctx.fillStyle = isPlaying
+        ? isDark
+          ? '#b3c8e8'
+          : '#4b607c'
+        : isDark
+          ? '#80d5d4'
+          : '#006a6a';
       ctx.fill();
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = this.theme === 'dark' ? '#0f0f0f' : '#ffffff';
+      ctx.strokeStyle = isDark ? '#0e1514' : '#ffffff';
       ctx.stroke();
 
       if (isPlaying) {
         ctx.beginPath();
         ctx.arc(x, y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = this.theme === 'dark' ? '#0f0f0f' : '#ffffff';
+        ctx.fillStyle = isDark ? '#1c314b' : '#ffffff';
         ctx.fill();
       }
 
@@ -755,21 +758,21 @@ export class CanvasMap {
         const isSelected = item.station.stationuuid === this.selectedId;
 
         ctx.beginPath();
-        ctx.roundRect(boxX, boxY, boxW, boxH, 8);
-        if (this.theme === 'dark') {
-          ctx.fillStyle = isPlaying ? '#ffffff' : isSelected ? '#262626' : 'rgba(23, 23, 23, 0.94)';
+        ctx.roundRect(boxX, boxY, boxW, boxH, 999);
+        if (isDark) {
+          ctx.fillStyle = isPlaying ? '#b3c8e8' : isSelected ? '#004f4f' : 'rgba(22, 29, 28, 0.94)';
           ctx.fill();
           ctx.lineWidth = 1;
-          ctx.strokeStyle = isPlaying ? '#ffffff' : isSelected ? '#fafafa' : '#262626';
+          ctx.strokeStyle = isPlaying ? '#b3c8e8' : isSelected ? '#80d5d4' : 'rgba(63, 73, 72, 0.55)';
           ctx.stroke();
-          ctx.fillStyle = isPlaying ? '#0a0a0a' : '#fafafa';
+          ctx.fillStyle = isPlaying ? '#1c314b' : isSelected ? '#9cf1f0' : '#dde4e2';
         } else {
-          ctx.fillStyle = isPlaying ? '#171717' : isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.94)';
+          ctx.fillStyle = isPlaying ? '#4b607c' : isSelected ? '#cce8e7' : 'rgba(255, 255, 255, 0.94)';
           ctx.fill();
           ctx.lineWidth = 1;
-          ctx.strokeStyle = isPlaying ? '#171717' : isSelected ? '#0a0a0a' : '#e5e5e5';
+          ctx.strokeStyle = isPlaying ? '#4b607c' : isSelected ? '#006a6a' : 'rgba(191, 201, 199, 0.7)';
           ctx.stroke();
-          ctx.fillStyle = isPlaying ? '#ffffff' : '#0a0a0a';
+          ctx.fillStyle = isPlaying ? '#ffffff' : isSelected ? '#051f1f' : '#161d1c';
         }
 
         ctx.fillText(text, boxX + padX, item.y);

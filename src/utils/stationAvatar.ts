@@ -35,10 +35,10 @@ export function isUsableFavicon(raw: string): string | null {
 }
 
 const AVATAR_TONES = [
-  'bg-neutral-100 text-neutral-900 border-neutral-200 dark:bg-[#1c1c1c] dark:text-neutral-100 dark:border-neutral-800',
-  'bg-neutral-200 text-neutral-950 border-neutral-300 dark:bg-neutral-800 dark:text-white dark:border-neutral-700',
-  'bg-neutral-50 text-neutral-800 border-neutral-200 dark:bg-[#171717] dark:text-neutral-200 dark:border-neutral-800',
-  'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white',
+  'bg-[var(--md-tertiary-container)] text-[var(--md-on-tertiary-container)]',
+  'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]',
+  'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]',
+  'bg-[var(--md-surface-container-highest)] text-[var(--md-on-surface)]',
 ];
 
 function hashName(name: string): number {
@@ -63,9 +63,12 @@ function getInitials(name: string): string {
 export function renderStationAvatar(station: Station, sizeClass = 'w-10 h-10', tryFavicon = false): string {
   const tone = AVATAR_TONES[hashName(station.name) % AVATAR_TONES.length];
   const initials = escapeHtml(getInitials(station.name));
-  const textSize = sizeClass.includes('w-14') ? 'text-base' : 'text-xs';
+  const isLarge = sizeClass.includes('w-14');
+  const px = isLarge ? 56 : 40;
+  const radius = isLarge ? 'rounded-2xl' : 'rounded-2xl';
+  const textSize = isLarge ? 'text-base' : 'text-xs';
 
-  const fallbackBox = `<div class="${sizeClass} rounded-xl border ${tone} flex items-center justify-center font-mono-num font-semibold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
+  const fallbackBox = `<div class="${sizeClass} ${radius} ${tone} border border-[color-mix(in_srgb,var(--md-outline-variant)_40%,transparent)] flex items-center justify-center font-mono-num font-semibold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
 
   if (!tryFavicon) {
     return fallbackBox;
@@ -77,5 +80,5 @@ export function renderStationAvatar(station: Station, sizeClass = 'w-10 h-10', t
   }
 
   const escapedFav = escapeHtml(safeFav);
-  return `<img src="${escapedFav}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${sizeClass} rounded-xl object-cover bg-neutral-100 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 mono-grayscale shrink-0" onerror="window.__markFaviconFailed && window.__markFaviconFailed(this.src);this.style.display='none';this.nextElementSibling.style.display='flex'" /><div style="display:none" class="${sizeClass} rounded-xl border ${tone} items-center justify-center font-mono-num font-semibold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
+  return `<img src="${escapedFav}" alt="${escapeHtml(station.name)}" width="${px}" height="${px}" loading="lazy" referrerpolicy="no-referrer" class="${sizeClass} ${radius} object-cover bg-[var(--md-surface-container-highest)] border border-[color-mix(in_srgb,var(--md-outline-variant)_40%,transparent)] shrink-0" onerror="window.__markFaviconFailed && window.__markFaviconFailed(this.src);this.style.display='none';this.nextElementSibling.style.display='flex'" /><div style="display:none" class="${sizeClass} ${radius} ${tone} border border-[color-mix(in_srgb,var(--md-outline-variant)_40%,transparent)] items-center justify-center font-mono-num font-semibold tracking-tight ${textSize} shrink-0 select-none">${initials}</div>`;
 }

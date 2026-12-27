@@ -14,7 +14,7 @@ function buildManifestJson(basePath: string): string {
   const manifest = {
     id: basePath,
     name: 'Radio by XivIoT',
-    short_name: 'Radio by XivIoT',
+    short_name: 'Radio',
     description:
       'Escucha miles de emisoras en directo gratis con Radio by XivIoT, explora el mapa mundial interactivo, envía audio a Google Nest y guarda tus favoritas.',
     start_url: basePath,
@@ -22,8 +22,8 @@ function buildManifestJson(basePath: string): string {
     display: 'standalone',
     orientation: 'portrait-primary',
     lang: 'es',
-    theme_color: '#0f0f0f',
-    background_color: '#0f0f0f',
+    theme_color: '#f4fbf9',
+    background_color: '#0e1514',
     categories: ['music', 'news', 'entertainment'],
     icons: [
       {
@@ -57,10 +57,10 @@ export default defineConfig(() => {
     plugins: [
       tailwindcss(),
       {
-        name: 'dynamic-manifest-webmanifest',
+        name: 'dynamic-manifest-json',
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
-            if (req.url === `${basePath}manifest.webmanifest` || req.url === '/manifest.webmanifest') {
+            if (req.url === `${basePath}manifest.json` || req.url === '/manifest.json') {
               res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
               res.end(buildManifestJson(basePath));
               return;
@@ -71,7 +71,7 @@ export default defineConfig(() => {
         generateBundle() {
           this.emitFile({
             type: 'asset',
-            fileName: 'manifest.webmanifest',
+            fileName: 'manifest.json',
             source: buildManifestJson(basePath),
           });
         },
@@ -94,6 +94,17 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/hls.js')) {
+              return 'hls';
+            }
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

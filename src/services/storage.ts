@@ -3,7 +3,8 @@ import type {CachedStationsPayload, FavoriteEntry, Station, ThemeMode} from '../
 
 const KEYS = {
   COUNTRY: 'radio_selected_country',
-  THEME: 'radio_theme',
+  THEME: 'xiviot-theme',
+  LEGACY_THEME: 'radio_theme',
   FAVORITES: 'radio_favorites',
   RECENTS: 'radio_recents',
   VOLUME: 'radio_volume',
@@ -29,7 +30,7 @@ export function saveSelectedCountry(countryCode: string): void {
 
 export function getSavedTheme(): ThemeMode {
   try {
-    const saved = localStorage.getItem(KEYS.THEME);
+    const saved = localStorage.getItem(KEYS.THEME) ?? localStorage.getItem(KEYS.LEGACY_THEME);
     if (saved === 'dark' || saved === 'light') return saved;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
       return 'dark';

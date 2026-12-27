@@ -5,7 +5,7 @@ import {CountryPickerModal} from './components/CountryPickerModal';
 import {KofiDonationToast, renderKofiFooterBar} from './components/KofiDonationToast';
 import {PWAInstallManager} from './components/PWAInstallManager';
 import {type PanelActions, type PanelViewState, renderPanelContent} from './components/StationPanelContent';
-import {CANONICAL_APP_URL, COUNTRY_CENTROIDS, FEATURED_COUNTRIES, countryCodeToFlag} from './constants';
+import {CANONICAL_APP_URL, COUNTRY_CENTROIDS, FEATURED_COUNTRIES, KOFI_DONATION_LABEL, KOFI_DONATION_URL, countryCodeToFlag} from './constants';
 import {
   fetchStationByUuid,
   loadCountriesList,
@@ -45,7 +45,7 @@ const BASE_URL = (import.meta.env.BASE_URL as string | undefined) || '/';
 if ('serviceWorker' in navigator) {
   if (import.meta.env.PROD) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register(`${BASE_URL}sw.js`, {scope: BASE_URL}).catch(() => undefined);
+      navigator.serviceWorker.register(`${BASE_URL}radio-sw.js`, {scope: BASE_URL}).catch(() => undefined);
     });
   } else {
     navigator.serviceWorker
@@ -94,7 +94,6 @@ class RadioApp {
   private desktopMiniSlot!: HTMLElement;
   private countryBtnEl!: HTMLButtonElement;
   private statusLineEl!: HTMLElement;
-  private themeBtnEl!: HTMLButtonElement;
   private gpsBtnEl!: HTMLButtonElement;
 
   constructor(root: HTMLElement) {
@@ -116,31 +115,61 @@ class RadioApp {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0f0f0f' : '#f5f5f5');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0e1514' : '#f4fbf9');
     }
   }
 
   private buildShell(): void {
     this.root.innerHTML = `
-      <div class="relative h-[100dvh] w-full overflow-hidden lg:flex bg-neutral-100 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
-        <!-- Desktop Left Sidebar -->
-        <aside class="hidden lg:flex lg:w-[410px] lg:shrink-0 lg:h-full flex-col border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] z-20">
-          <!-- Header: Brand + Back to Suite -->
-          <div class="px-5 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              ${renderAppLogo('h-11 w-11')}
-              <span class="text-sm font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
+      <div class="relative h-[100dvh] w-full overflow-hidden lg:flex bg-[var(--md-surface)] text-[var(--md-on-surface)]">
+        <!-- Desktop M3 Navigation Rail (lg+) -->
+        <nav
+          aria-label="Secciones principales"
+          class="hidden lg:flex w-[88px] shrink-0 sticky top-0 h-dvh flex-col items-center justify-between py-4 px-2 bg-[var(--md-surface-container-low)] border-r border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)] z-30"
+        >
+          <div class="flex flex-col items-center gap-6 w-full">
+            ${renderAppLogo('h-11 w-11', 44)}
+            <div data-rail-tabs class="flex flex-col items-center gap-2 w-full">
+              ${this.renderRailTabButtons()}
             </div>
-            ${renderBackToSuiteLink('default')}
           </div>
 
-          <div data-desktop-content class="flex-1 min-h-0 native-scroll px-5 py-4"></div>
+          <div class="flex flex-col items-center gap-2">
+            <button
+              type="button"
+              data-theme-btn
+              aria-label="Cambiar tema claro u oscuro"
+              title="Cambiar tema"
+              class="h-11 w-11 rounded-full border border-[color-mix(in_srgb,var(--md-outline-variant)_50%,transparent)] bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-highest)] hover:text-[var(--md-on-surface)] flex items-center justify-center active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition select-none"
+            ></button>
 
-          <div data-desktop-mini-player class="hidden px-5 pb-3.5 shrink-0"></div>
+            <a
+              href="${KOFI_DONATION_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="${KOFI_DONATION_LABEL} en Ko-fi"
+              title="${KOFI_DONATION_LABEL}"
+              class="h-11 w-11 rounded-full border border-[color-mix(in_srgb,var(--md-outline-variant)_50%,transparent)] bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)] hover:bg-[var(--md-secondary-container)] hover:text-[var(--md-on-secondary-container)] flex items-center justify-center active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition select-none"
+            >
+              ${icons.kofiCup('w-5 h-5')}
+            </a>
 
-          <nav aria-label="Secciones principales" class="grid grid-cols-3 gap-1.5 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] shrink-0 p-2">
-            ${this.renderTabButtons('desktop')}
-          </nav>
+            ${renderBackToSuiteLink('rail')}
+          </div>
+        </nav>
+
+        <!-- Desktop Persistent Station Panel & Player -->
+        <aside class="hidden lg:flex lg:w-[376px] xl:w-[400px] lg:shrink-0 lg:h-full flex-col border-r border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)] bg-[var(--md-surface-container-lowest)] z-20">
+          <div class="px-5 py-4 border-b border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)] shrink-0 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="block text-base font-bold text-[var(--md-on-surface)] truncate leading-tight">Radio by XivIoT</span>
+              <span class="block text-xs text-[var(--md-on-surface-variant)] truncate mt-0.5">Emisoras en directo y mapa mundial</span>
+            </div>
+          </div>
+
+          <div data-desktop-content class="flex-1 min-h-0 md-scrollbar px-5 py-4"></div>
+
+          <div data-desktop-mini-player class="hidden px-4 pb-3.5 shrink-0"></div>
 
           ${renderKofiFooterBar(false)}
         </aside>
@@ -150,80 +179,83 @@ class RadioApp {
           <h1 class="sr-only">Radio by XivIoT – Radio Online en Directo y Mapa Mundial</h1>
           <div data-map-container class="absolute inset-0"></div>
 
-          <!-- Top Centered Floating Bar (NO floating logo on desktop map) -->
-          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 pt-safe px-3 sm:px-5 lg:px-6">
-            <div class="mx-auto max-w-4xl flex flex-col gap-2">
-              <!-- Mobile Compact Header Row: Brand + Back to Suite -->
-              <div class="pointer-events-auto lg:hidden flex items-center justify-between gap-2 rounded-2xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 px-2.5 py-1.5">
-                <div class="flex items-center gap-2 min-w-0">
-                  ${renderAppLogo('h-8 w-8')}
-                  <span class="text-xs font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
-                </div>
-                ${renderBackToSuiteLink('compact')}
+          <!-- Top Bar & Floating Controls -->
+          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 flex flex-col">
+            <!-- Mobile / Tablet Sticky Top App Bar (h-14) -->
+            <header class="pointer-events-auto lg:hidden sticky top-0 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 md-glass border-b border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)]">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${renderAppLogo('h-9 w-9', 36)}
+                <span class="text-sm font-bold text-[var(--md-on-surface)] truncate">Radio by XivIoT</span>
               </div>
-
-              <!-- Row 1: Compact Country Selector (left) + Square Action Buttons (right) -->
-              <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${renderBackToSuiteLink('compact')}
                 <button
                   type="button"
-                  data-country-btn
-                  class="pointer-events-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center gap-2 text-sm font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 whitespace-nowrap shrink-0 select-none"
-                >
-                  <span data-country-flag aria-hidden="true">🌍</span>
-                  <span data-country-label class="max-w-[140px] sm:max-w-[200px] truncate">Elegir país</span>
-                  ${icons.chevronDown('w-4 h-4 text-neutral-500 dark:text-neutral-400')}
-                </button>
+                  data-theme-btn
+                  aria-label="Cambiar tema claro u oscuro"
+                  title="Cambiar tema"
+                  class="h-10 w-10 rounded-full bg-[var(--md-surface-container-high)] border border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)] text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] flex items-center justify-center active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition select-none"
+                ></button>
+              </div>
+            </header>
 
-                <div class="pointer-events-auto flex items-center gap-2 shrink-0">
+            <div class="px-3 sm:px-6 lg:px-6 pt-2.5 lg:pt-safe">
+              <div class="mx-auto max-w-5xl flex flex-col gap-2">
+                <!-- Row 1: Compact Country Selector (left) + GPS / PWA (right) -->
+                <div class="flex items-center justify-between gap-2">
                   <button
                     type="button"
-                    data-gps-btn
-                    aria-label="Centrar en mi ubicación"
-                    title="Mi ubicación"
-                    class="h-11 w-11 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 select-none"
+                    data-country-btn
+                    class="pointer-events-auto min-h-[44px] px-4 py-2 rounded-full md-glass md-border-subtle flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-highest)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition whitespace-nowrap shrink-0 select-none"
                   >
-                    ${icons.locate('w-5 h-5')}
+                    <span data-country-flag aria-hidden="true">🌍</span>
+                    <span data-country-label class="max-w-[140px] sm:max-w-[200px] truncate">Elegir país</span>
+                    ${icons.chevronDown('w-4 h-4 text-[var(--md-on-surface-variant)]')}
                   </button>
 
-                  <button
-                    type="button"
-                    data-theme-btn
-                    aria-label="Cambiar tema claro u oscuro"
-                    title="Cambiar tema"
-                    class="h-11 w-11 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 flex items-center justify-center text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white transition-all duration-150 select-none"
-                  ></button>
+                  <div class="pointer-events-auto flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-gps-btn
+                      aria-label="Centrar en mi ubicación"
+                      title="Mi ubicación"
+                      class="h-11 w-11 rounded-full md-glass md-border-subtle flex items-center justify-center text-[var(--md-on-surface)] hover:bg-[var(--md-primary-container)] hover:text-[var(--md-on-primary-container)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] md-transition select-none"
+                    >
+                      ${icons.locate('w-5 h-5')}
+                    </button>
 
-                  <div data-pwa-slot class="hidden"></div>
-                </div>
-              </div>
-
-              <!-- Row 2: Single-Row Segmented Category Filter + Clean Status Text -->
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div
-                  role="group"
-                  aria-label="Filtrar por categoría"
-                  class="pointer-events-auto inline-flex items-center gap-1 p-1 rounded-2xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 max-w-full overflow-x-auto native-scroll"
-                >
-                  ${this.renderCategoryButtons()}
+                    <div data-pwa-slot class="hidden"></div>
+                  </div>
                 </div>
 
-                <div
-                  data-status-line
-                  class="pointer-events-auto px-3 py-1.5 rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 text-xs font-medium text-neutral-700 dark:text-neutral-300 font-mono-num"
-                >
-                  Cargando emisoras…
+                <!-- Row 2: Single-Row Segmented Category Filter + Clean Status Line -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    role="group"
+                    aria-label="Filtrar por categoría"
+                    class="pointer-events-auto inline-flex items-center gap-1 p-1 rounded-full md-glass md-border-subtle max-w-full overflow-x-auto native-scroll"
+                  >
+                    ${this.renderCategoryButtons()}
+                  </div>
+
+                  <div
+                    data-status-line
+                    class="pointer-events-auto hidden sm:block px-3.5 py-2 rounded-full md-glass md-border-subtle text-xs font-medium text-[var(--md-on-surface-variant)] font-mono-num whitespace-nowrap"
+                  >
+                    Cargando emisoras…
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Mobile Bottom Sheet + Mini-Player (stacked cleanly above fixed bottom bar) -->
-          <div class="lg:hidden fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom,0px))] z-30 flex flex-col pointer-events-none">
+          <!-- Mobile / Tablet Bottom Sheet + Mini-Player (stacked cleanly above Bottom Navigation Bar) -->
+          <div class="lg:hidden fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom,0px))] z-30 flex flex-col pointer-events-none">
             <section
               data-mobile-sheet
               aria-label="Lista de emisoras"
-              class="pointer-events-auto flex flex-col rounded-t-3xl border-t border-x border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 backdrop-blur-xl shadow-2xl sheet-spring overflow-hidden"
-              style="height: min(58dvh, calc(100dvh - 275px));"
+              class="pointer-events-auto flex flex-col rounded-t-[28px] border-t border-x border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)] bg-[var(--md-surface-container-low)]/96 backdrop-blur-xl sheet-spring overflow-hidden sm:mx-6"
+              style="height: min(56dvh, calc(100dvh - 280px));"
             >
               <!-- Touch Drag Handle + Brief Title Left + Tabular Meta Right -->
               <div
@@ -231,14 +263,14 @@ class RadioApp {
                 role="button"
                 tabindex="0"
                 aria-label="Cambiar altura del panel de emisoras"
-                class="w-full px-4 pt-2.5 pb-2 flex flex-col gap-1.5 cursor-grab active:cursor-grabbing touch-none shrink-0 focus-visible:outline-none select-none"
+                class="w-full px-5 pt-2.5 pb-2 flex flex-col gap-1.5 cursor-grab active:cursor-grabbing touch-none shrink-0 focus-visible:outline-none select-none"
               >
                 <div class="flex justify-center">
-                  <span class="h-1.5 w-11 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
+                  <span class="h-1 w-10 rounded-full bg-[var(--md-outline-variant)]"></span>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <span data-sheet-title class="text-xs font-semibold text-neutral-950 dark:text-white truncate">Emisoras</span>
-                  <span data-sheet-count class="font-mono-num text-xs text-neutral-500 dark:text-neutral-400 shrink-0">0</span>
+                  <span data-sheet-title class="text-xs font-semibold text-[var(--md-on-surface)] truncate">Emisoras</span>
+                  <span data-sheet-count class="font-mono-num text-xs text-[var(--md-on-surface-variant)] shrink-0">0</span>
                 </div>
               </div>
 
@@ -247,37 +279,37 @@ class RadioApp {
               ${renderKofiFooterBar(true)}
             </section>
 
-            <!-- Mobile Mini-Player -->
-            <div data-mobile-mini-player class="pointer-events-auto hidden px-3.5 py-2 bg-neutral-50/95 dark:bg-[#0f0f0f]/95 backdrop-blur-xl border-t border-neutral-200 dark:border-neutral-800"></div>
+            <!-- Mobile Persistent Mini-Player -->
+            <div data-mobile-mini-player class="pointer-events-auto hidden px-3 sm:px-6 py-2 md-glass border-t border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)]"></div>
           </div>
 
           <!-- Floating Non-Intrusive Ko-fi Donation Notification -->
           <div data-kofi-toast class="hidden"></div>
 
-          <!-- Fixed Mobile 3-Tab Bottom Bar -->
+          <!-- Fixed Mobile / Tablet 3-Tab M3 Bottom Navigation Bar -->
           <nav
             aria-label="Navegación móvil"
-            class="lg:hidden fixed inset-x-0 bottom-0 z-40 h-[calc(64px+env(safe-area-inset-bottom,0px))] pb-safe grid grid-cols-3 gap-1 px-2 py-1.5 backdrop-blur-xl bg-white/95 dark:bg-[#171717]/95 border-t border-neutral-200 dark:border-neutral-800"
+            class="lg:hidden fixed inset-x-0 bottom-0 z-40 h-[calc(68px+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] grid grid-cols-3 gap-1 px-2 md-glass border-t border-[color-mix(in_srgb,var(--md-outline-variant)_45%,transparent)]"
           >
-            ${this.renderTabButtons('mobile')}
+            ${this.renderMobileTabButtons()}
           </nav>
         </main>
 
         <!-- Clean Centered Splash Screen -->
         <div
           data-splash
-          class="hidden fixed inset-0 z-50 flex flex-col items-center justify-between bg-neutral-100 dark:bg-[#0f0f0f] pt-safe pb-safe p-4 sm:p-6"
+          class="hidden fixed inset-0 z-50 flex flex-col items-center justify-between bg-[var(--md-surface)] pt-safe pb-safe p-4 sm:p-6"
         >
           <header class="w-full max-w-3xl flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-              ${renderAppLogo('h-10 w-10')}
-              <span class="text-sm font-bold text-neutral-950 dark:text-white truncate">Radio by XivIoT</span>
+              ${renderAppLogo('h-10 w-10', 40)}
+              <span class="text-sm font-bold text-[var(--md-on-surface)] truncate">Radio by XivIoT</span>
             </div>
             ${renderBackToSuiteLink('default')}
           </header>
           <div class="flex flex-col items-center justify-center gap-5 my-auto">
             ${renderSplashIcon()}
-            <div class="w-7 h-7 rounded-full border-[3px] border-neutral-300 dark:border-neutral-800 border-t-neutral-900 dark:border-t-white animate-spinner" role="status" aria-label="Cargando"></div>
+            <div class="w-7 h-7 rounded-full border-[3px] border-[var(--md-surface-container-highest)] border-t-[var(--md-primary)] animate-spinner" role="status" aria-label="Cargando"></div>
           </div>
           <div class="h-11" aria-hidden="true"></div>
         </div>
@@ -298,7 +330,6 @@ class RadioApp {
     this.desktopMiniSlot = this.root.querySelector('[data-desktop-mini-player]')!;
     this.countryBtnEl = this.root.querySelector('[data-country-btn]')!;
     this.statusLineEl = this.root.querySelector('[data-status-line]')!;
-    this.themeBtnEl = this.root.querySelector('[data-theme-btn]')!;
     this.gpsBtnEl = this.root.querySelector('[data-gps-btn]')!;
 
     this.updateThemeIcon();
@@ -318,10 +349,10 @@ class RadioApp {
       <button
         type="button"
         data-category="${cat.id}"
-        class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
+        class="h-10 px-4 rounded-full text-xs font-semibold md-transition active:scale-[0.97] whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
           this.activeCategory === cat.id
-            ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
-            : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+            ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+            : 'text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-highest)] hover:text-[var(--md-on-surface)]'
         }"
       >
         ${cat.label}
@@ -331,11 +362,11 @@ class RadioApp {
       .join('');
   }
 
-  private renderTabButtons(target: 'desktop' | 'mobile'): string {
-    const tabs: Array<{id: TabId; label: string; icon: string}> = [
-      {id: 'explore', label: 'Explorar', icon: icons.compass('w-5 h-5')},
-      {id: 'top', label: 'Top', icon: icons.trending('w-5 h-5')},
-      {id: 'favorites', label: 'Favoritas', icon: icons.heart('w-5 h-5', false)},
+  private renderRailTabButtons(): string {
+    const tabs: Array<{id: TabId; label: string; icon: (filled: boolean) => string}> = [
+      {id: 'explore', label: 'Explorar', icon: () => icons.compass('w-5 h-5')},
+      {id: 'top', label: 'Top', icon: () => icons.trending('w-5 h-5')},
+      {id: 'favorites', label: 'Favoritas', icon: (f) => icons.heart('w-5 h-5', f)},
     ];
     return tabs
       .map((t) => {
@@ -343,15 +374,52 @@ class RadioApp {
         return `
         <button
           type="button"
-          data-tab-${target}="${t.id}"
-          class="min-h-[44px] w-full py-1 px-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-all duration-150 active:scale-[0.98] select-none rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
-            active
-              ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
-              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-[#1c1c1c]'
-          }"
+          data-tab-desktop="${t.id}"
+          aria-current="${active ? 'page' : 'false'}"
+          class="w-full py-1.5 flex flex-col items-center justify-center gap-1 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] rounded-2xl"
         >
-          ${t.icon}
-          <span class="whitespace-nowrap leading-none">${t.label}</span>
+          <span class="h-8 w-14 rounded-full flex items-center justify-center md-transition group-active:scale-[0.95] ${
+            active
+              ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+              : 'text-[var(--md-on-surface-variant)] group-hover:bg-[var(--md-surface-container-highest)] group-hover:text-[var(--md-on-surface)]'
+          }">
+            ${t.icon(active)}
+          </span>
+          <span class="text-[11px] font-semibold whitespace-nowrap leading-none ${
+            active ? 'text-[var(--md-on-surface)]' : 'text-[var(--md-on-surface-variant)]'
+          }">${t.label}</span>
+        </button>
+      `;
+      })
+      .join('');
+  }
+
+  private renderMobileTabButtons(): string {
+    const tabs: Array<{id: TabId; label: string; icon: (filled: boolean) => string}> = [
+      {id: 'explore', label: 'Explorar', icon: () => icons.compass('w-5 h-5')},
+      {id: 'top', label: 'Top', icon: () => icons.trending('w-5 h-5')},
+      {id: 'favorites', label: 'Favoritas', icon: (f) => icons.heart('w-5 h-5', f)},
+    ];
+    return tabs
+      .map((t) => {
+        const active = this.activeTab === t.id;
+        return `
+        <button
+          type="button"
+          data-tab-mobile="${t.id}"
+          aria-current="${active ? 'page' : 'false'}"
+          class="min-h-[44px] w-full flex flex-col items-center justify-center gap-1 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--md-primary)] rounded-2xl"
+        >
+          <span class="h-8 w-16 rounded-full flex items-center justify-center md-transition group-active:scale-[0.95] ${
+            active
+              ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+              : 'text-[var(--md-on-surface-variant)] group-hover:bg-[var(--md-surface-container-highest)]'
+          }">
+            ${t.icon(active)}
+          </span>
+          <span class="text-[11px] font-semibold whitespace-nowrap leading-none ${
+            active ? 'text-[var(--md-on-surface)]' : 'text-[var(--md-on-surface-variant)]'
+          }">${t.label}</span>
         </button>
       `;
       })
@@ -440,12 +508,14 @@ class RadioApp {
       this.countryPicker.show(this.selectedCountryCode, Boolean(this.selectedCountryCode));
     });
 
-    this.themeBtnEl.addEventListener('click', () => {
-      const next: ThemeMode = this.theme === 'dark' ? 'light' : 'dark';
-      this.applyTheme(next);
-      this.updateThemeIcon();
-      this.map.setTheme(next);
-      this.player.renderMiniPlayer();
+    this.root.querySelectorAll<HTMLButtonElement>('[data-theme-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next: ThemeMode = this.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.updateThemeIcon();
+        this.map.setTheme(next);
+        this.player.renderMiniPlayer();
+      });
     });
 
     this.gpsBtnEl.addEventListener('click', () => this.requestGeolocation(true));
@@ -487,25 +557,27 @@ class RadioApp {
   private refreshCategoryButtons(): void {
     this.root.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((btn) => {
       const active = btn.dataset.category === this.activeCategory;
-      btn.className = `min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
+      btn.className = `h-10 px-4 rounded-full text-xs font-semibold md-transition active:scale-[0.97] whitespace-nowrap shrink-0 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
         active
-          ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
-          : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+          ? 'bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]'
+          : 'text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-highest)] hover:text-[var(--md-on-surface)]'
       }`;
     });
   }
 
   private refreshTabButtons(): void {
-    const desktopNav = this.root.querySelector('aside nav');
+    const railTabs = this.root.querySelector('[data-rail-tabs]');
     const mobileNav = this.root.querySelector('main > nav');
-    if (desktopNav) desktopNav.innerHTML = this.renderTabButtons('desktop');
-    if (mobileNav) mobileNav.innerHTML = this.renderTabButtons('mobile');
+    if (railTabs) railTabs.innerHTML = this.renderRailTabButtons();
+    if (mobileNav) mobileNav.innerHTML = this.renderMobileTabButtons();
     this.bindTabListeners();
   }
 
   private updateThemeIcon(): void {
-    this.themeBtnEl.innerHTML =
-      this.theme === 'dark' ? icons.sun('w-5 h-5 text-white') : icons.moon('w-5 h-5 text-neutral-950');
+    const iconHtml = this.theme === 'dark' ? icons.sun('w-5 h-5') : icons.moon('w-5 h-5');
+    this.root.querySelectorAll<HTMLButtonElement>('[data-theme-btn]').forEach((btn) => {
+      btn.innerHTML = iconHtml;
+    });
   }
 
   private bindSheetGestures(): void {
@@ -592,7 +664,7 @@ class RadioApp {
     const mapHeight: Record<SheetHeight, string> = {
       min: '56px',
       mid: '38dvh',
-      full: hasPlayer ? 'min(52dvh, calc(100dvh - 340px))' : 'min(58dvh, calc(100dvh - 275px))',
+      full: hasPlayer ? 'min(50dvh, calc(100dvh - 350px))' : 'min(56dvh, calc(100dvh - 280px))',
     };
     this.mobileSheetEl.style.height = mapHeight[height];
     this.updateSheetHeaderMeta();
